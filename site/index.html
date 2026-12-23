@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How movies get paid for</title>
+<meta name="claude:search" content="An interactive explainer on film finance: who pays for a movie, what the money buys, and who gets paid back first. Follow Terminator 3's budget through a flow diagram, compare four real budgets, and use sliders to fund and release an independent film. Red, white and butter-yellow cinema look. Also known as a movie budget breakdown or recoupment waterfall calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Public+Sans:wght@400;600;750&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1a0b0d);--tint:light-dark(#ffeceb,#281215);--ink:light-dark(#23090d,#fbeeee);--soft:light-dark(#6d4a4e,#c9a5a8);
+--line:light-dark(#efcfce,#4a262a);--bar:light-dark(#e59a9c,#8d4149);--hot:light-dark(#b5122b,#ff6675);--track:light-dark(#f8dedd,#38191d);
+--red:light-dark(#b5122b,#7c0d1f);--butter:#ffd75e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1,h2{font:400 clamp(38px,5.4vw,60px)/1 "League Gothic","Arial Narrow",Impact,sans-serif;margin-block:0 14px;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,50px)}
+h3{font-size:17px;font-weight:750;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 14px;max-width:68ch}section>p,header>p{margin-inline:auto;max-width:1240px}section>p>span,header>p>span{display:block;max-width:68ch}
+small,.note{font-size:14px;color:var(--soft);line-height:1.5}
+a{color:inherit;text-underline-offset:3px}
+b{font-weight:750}
+.tint{background:var(--tint)}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+/* hero */
+header{background:var(--red);color:#fff;padding-bottom:28px}
+#flow{display:block;width:100%;height:clamp(500px,56vw,590px)}
+#flow text{fill:#fff;font:600 14px "Public Sans",sans-serif}
+#flow .amt{font-weight:400;fill:#ffdcd9}
+#flow .rib{fill:#ff9ea0;opacity:.5}
+#flow g[tabindex]{cursor:pointer;outline:none}
+#flow g[tabindex]:hover .rib{opacity:.8}
+#flow g.on .rib{fill:var(--butter);opacity:1}
+#flow g:focus-visible .hit{stroke:#fff;stroke-width:2}
+.ends{display:flex;justify-content:space-between;font-weight:750;margin-bottom:6px}
+#say{background:#fff;color:#23090d;padding:14px 18px;min-height:84px;border-radius:4px;max-width:1240px}
+#say b{display:block}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px)}
+/* who */
+.who{display:grid;gap:0}
+.who>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.3fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.who p{margin:0}.who i{font-style:normal;font-size:14px;color:var(--soft);display:block}
+.range{height:14px;background:var(--track);position:relative;margin:6px 0 4px;border-radius:3px}
+.range span{position:absolute;inset-block:0;background:var(--hot);border-radius:3px}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-top:24px}
+label{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-bottom:10px}
+output{font-weight:750;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--hot);background:transparent;color:var(--hot);border-radius:4px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--hot);color:var(--bg)}
+.stack4{display:flex;gap:2px;height:44px;margin:8px 0}
+.stack4 span{background:var(--bar);transition:width .2s}
+.stack4 span:first-child{border-radius:4px 0 0 4px}.stack4 span:last-child{border-radius:0 4px 4px 0;background:var(--hot)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px;font-size:14px}
+.keys b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-top:1px solid var(--line)}
+.row em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
+.row .t{grid-column:1/-1;height:12px;background:var(--track);border-radius:3px;margin-top:5px;overflow:hidden}
+.row .t span{display:block;height:100%;background:var(--bar);transition:width .2s}
+.row.inv .t span{background:var(--hot)}
+.row small{grid-column:1/-1}
+#verdict{font:400 clamp(26px,3vw,36px)/1.08 "League Gothic","Arial Narrow",sans-serif;margin:0 0 14px;min-height:2.2em}
+/* budgets */
+.mx{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:0 20px;margin-top:16px}
+.mx>*{padding:9px 0;border-top:1px solid var(--line)}
+.mx .h{border:0;font-weight:750;line-height:1.25;align-self:end}.mx .h small{display:block;font-weight:400}
+.mx .c{font-weight:600}.mx .v{font-size:14px;font-variant-numeric:tabular-nums}
+.mx .v span{display:block;height:14px;background:var(--bar);border-radius:0 3px 3px 0;min-width:1px;margin-bottom:3px}
+.mx .top span{background:var(--hot)}.mx .top{font-weight:750}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start;margin-top:24px}
+.receipt{background:#fff;color:#23090d;padding:26px 22px 34px;max-width:440px;width:100%;justify-self:center;font-size:15px;
+box-shadow:0 10px 28px #5a0a1630;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.receipt h3{font:400 30px/1 "League Gothic","Arial Narrow",sans-serif;text-align:center}
+.receipt p{text-align:center;font-size:14px;color:#6d4a4e}
+.receipt b{flex:none}.receipt div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px dashed #d9b9b8;font-variant-numeric:tabular-nums}
+/* bars */
+.hb{display:grid;gap:12px}
+.hb>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.hb em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
+.hb .t{grid-column:1/-1;height:18px;position:relative;background:var(--track);border-radius:3px}
+.hb .t span{position:absolute;inset-block:0;background:var(--bar);border-radius:3px}
+.hb .k .t span{background:var(--hot)}.hb small{grid-column:1/-1}
+ol.steps{list-style:none;padding:0;margin-top:24px;margin-bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.steps li{border-top:8px solid var(--bar);padding-top:12px}.steps li:nth-child(3){border-color:var(--hot)}
+.steps p{font-size:15px;margin:0 0 10px}
+.big{font:400 clamp(54px,8vw,92px)/.95 "League Gothic","Arial Narrow",sans-serif;color:var(--hot);margin:0}
+footer{background:var(--red);color:#fff;font-size:15px}footer h2{font-size:32px}footer ul{padding-left:18px;columns:2;column-gap:48px;margin-block:0}footer li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:820px){.calc,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)!important}
+.who>div{grid-template-columns:minmax(0,1fr)}
+.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}.mx .c{grid-column:1/-1;padding-bottom:0}.mx .v{border:0;padding-top:4px}.mx .h0{display:none}.mx .h{font-size:14px}
+footer ul{columns:1}}
+@media(max-width:480px){#flow text{font-size:13px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.mx .h{overflow-wrap:normal;font-size:13px}.mx .h small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header>
+<h1>Most of Terminator 3's money was lined up before anyone bought a ticket</h1>
+<p><span>Distributors committed $149 million in advance for the right to show it, territory by territory. German investors looking for a tax break added $11 million. Tap any stream to see what it was.</span></p>
+<div class="ends"><span>Where the money came from</span><span style="text-align:right">What it bought</span></div>
+<svg id="flow" role="group" aria-label="Flow diagram of Terminator 3's funding sources and spending"></svg>
+<div id="say" aria-live="polite"></div>
+</header>
+<div class="awning"></div>
+
+<section>
+<h2>Six kinds of people pay for movies</h2>
+<p><span>A big studio can write the whole check. An independent producer has to assemble one from several of these. The bars show the usual share of an independent film's budget each one covers.</span></p>
+<div class="who" id="who"></div>
+</section>
+
+<section class="tint">
+<h2>Fund a film, release it, see who gets paid</h2>
+<p><span>This is an independent film. Buyers abroad have paid in advance, so its investors depend on the home release. They stand at the back of the line.</span></p>
+<div class="calc">
+<div>
+<h3>Raise the money</h3>
+<label for="bud">Budget<output id="o-bud"></output><input type="range" id="bud" min="1" max="50" step="1"></label>
+<label for="tax">Covered by tax credits<output id="o-tax"></output><input type="range" id="tax" min="0" max="35" step="1"></label>
+<label for="pre">Covered by foreign pre-sales<output id="o-pre"></output><input type="range" id="pre" min="0" max="45" step="1"></label>
+<label for="gap">Covered by a gap loan<output id="o-gap"></output><input type="range" id="gap" min="0" max="20" step="1"></label>
+<h3 style="margin-top:14px">Release it</h3>
+<div class="btns" id="presets"></div>
+<label for="box">Ticket sales at home<output id="o-box"></output><input type="range" id="box" min="0" max="200" step="0.5"></label>
+<label for="mkt">Marketing and release costs<output id="o-mkt"></output><input type="range" id="mkt" min="0" max="50" step="0.5"></label>
+</div>
+<div>
+<p id="verdict" aria-live="polite"></p>
+<h3>Who put in the budget</h3>
+<div class="stack4" id="stack" aria-hidden="true"></div>
+<div class="keys" id="keys"></div>
+<h3>Who gets paid from the release, in order</h3>
+<div id="fall"></div>
+</div>
+</div>
+<p class="note" style="margin-top:20px"><span>A simplified model. Assumptions: cinemas keep half of ticket sales. Streaming, TV and rentals add 50% on top of the distributor's share. The distributor takes a 25% fee. The gap loan costs 12% in total. Investors are owed 120% before profits split 50/50 with the producers. It leaves out residuals, sales-agent fees and interest on the other loans, all of which make things worse for investors.</span></p>
+</section>
+
+<section>
+<h2>Stars took half of Unbreakable. Effects took a third of Spider-Man 2.</h2>
+<p><span>Studios rarely publish budgets, but a few have leaked. The biggest cost in each is in the strongest color. “The shoot” covers crew wages, sets, locations, cameras, costumes, transport and food.</span></p>
+<div class="btns" id="mode"><button aria-pressed="true" id="m-share">Share of budget</button><button aria-pressed="false" id="m-usd">Dollars</button></div>
+<div class="mx" id="mx"></div>
+<p class="note" style="margin-top:14px"><span>Unbreakable's $2.3 million of music is inside its shoot total. Only the Terminator 3 budget lists overhead and other costs separately, so the four are not perfectly like for like. Dollars are from the time of each film.</span></p>
+</section>
+
+<section class="tint">
+<div class="two" style="margin-top:0">
+<div>
+<h2>Most of it goes on people and logistics</h2>
+<p>A film crew is a small town that moves. Sahara (2005) cost $160 million to make, and its final budget was exposed in a lawsuit. The receipt shows the sort of thing that never comes up at a premiere.</p>
+<p>Matthew McConaughey earned $8 million, or $615,385 for each week of filming. Ten screenwriters shared $3.8 million. The film took $122 million in cinemas and lost its backers somewhere between $78 million and $105 million, depending on who did the accounting.</p>
+<h3 style="margin-top:28px">How 107 film budgets divide up</h3>
+<p class="note">Range of averages, from micro-budget films to studio giants. Tax rebates and contingency are excluded.</p>
+<div class="hb" id="split"></div>
+</div>
+<div class="receipt" id="rcpt"><h3>Sahara</h3><p>Selected items from the final budget</p></div>
+</div>
+</section>
+
+<section>
+<h2>The money gets riskier the earlier it goes in</h2>
+<p><span>A film is made in five stages. Banks and buyers mostly wait until they can see the thing is going to exist.</span></p>
+<ol class="steps" id="steps"></ol>
+</section>
+
+<section class="tint">
+<h2>Governments pay to have films shot at home</h2>
+<div class="two">
+<div class="hb" id="credits"></div>
+<div>
+<p>These are the headline rates. They apply to money spent locally on things that qualify, so they rarely cover that share of the whole budget. California's leaves out pay for lead actors, directors and producers.</p>
+<p>The credit usually arrives after the film is finished and audited. Producers borrow against it to get cash for the shoot, typically 80% to 90% of its value.</p>
+<p>Some credits work even if the production owes no tax. A refundable credit is paid out in cash. A transferable one, like Georgia's, is sold to a local company that does owe tax, usually for 85 to 95 cents on the dollar.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Ticket sales alone don't pay for a blockbuster</h2>
+<div class="two">
+<div>
+<p>Averages for 29 Hollywood films that cost over $100 million, from leaked and studio figures analyzed in 2016.</p>
+<div class="hb" id="steps2"></div>
+<p class="note" style="margin-top:14px">Home video meant discs for most of these films. That income has since shrunk, and streaming has partly replaced it.</p>
+</div>
+<div>
+<p class="big">14 of 29</p>
+<p>made a profit. Taken together the 29 films cost $11.52 billion to make and sell and earned $11.95 billion, a margin of 3.7%.</p>
+<h3 style="margin-top:28px">When a hit “loses” money</h3>
+<p>Harry Potter and the Order of the Phoenix took more than $938 million in cinemas. A leaked Warner Bros. statement showed it $167 million in the red. Studios charge each film fees for distribution and overhead, partly paid to themselves. Anyone promised a share of net profit can wait forever, which is why stars with leverage ask for a share of the gross.</p>
+</div>
+</div>
+</section>
+
+<div class="awning"></div>
+<footer>
+<h2>Sources</h2>
+<ul id="src"></ul>
+<p class="note" style="color:#ffdcd9;margin-top:18px">Film budgets are often leaked or reported second-hand, so treat figures as close rather than exact. Terminator 3's sources add up to $160 million and its budget was $187.3 million; reports do not say how the last $27.3 million was covered. Checked December 2026.</p>
+</footer>
+
+<script>{
+const $=i=>document.getElementById(i),m=(n,d=1)=>'$'+(+n.toFixed(d))+'M';
+/* hero flow */
+const IN=[['Sony',77.4,'Sony bought the rights to release the film everywhere except North America and Japan. This is a pre-sale: a distributor commits money for a territory before the film exists.'],
+['Warner Bros.',51.6,'Warner Bros. bought the North American rights. That is a second pre-sale, covering the film\'s biggest single market.'],
+['Toho-Towa',20,'A Japanese distributor bought the rights for Japan alone.'],
+['Tax shelter',11,'The production company transferred the copyright to German investors, who could deduct the film from their taxes. That earned the film $11 million.'],
+['Not reported',27.3,'Reported sources add up to $160 million. Published accounts do not say how the rest of the final budget was covered.']];
+const OUT=[['Rights, script',19.7,'$14.5 million just for the right to make a Terminator sequel, plus $5.2 million to develop the script.'],
+['Producers',10,'Fees for the producers who assembled the deal and ran the production.'],
+['Director',5,'Jonathan Mostow\'s fee.'],
+['Cast',35,'Arnold Schwarzenegger was guaranteed $29.25 million, plus $1.5 million in perks and a 20% share of profits. The rest of the principal cast shared $3.85 million.'],
+['The shoot',58,'Crew, sets, locations, stunts, cameras and transport.'],
+['Visual effects',20,'Digital and physical effects work.'],
+['Edit and music',6,'$4 million for post-production and $2 million for music.'],
+['Overhead, other',33.6,'Everything else. About $20 million of the final cost was production overhead.']];
+let sel='o3';
+const say=()=>{const [n,v,t]=(sel[0]=='i'?IN:OUT)[+sel[1]];$('say').innerHTML=`<b>${n}: ${m(v)} (${Math.round(v/1.873)}% of the budget)</b>${t}`};
+const flow=$('flow');
+const draw=()=>{
+ const W=flow.clientWidth,H=flow.clientHeight;if(!W)return;
+ const lab=W<560?104:Math.min(190,W*.24),fw=W<560?44:84,cx=W/2,T=187.3;
+ const mid=H*.6,my=(H-mid)/2;let s='';
+ const side=(A,k)=>{const L=k=='i',min=36,sc=(H-A.length*min)/T;let y=0,yy=my;
+  A.forEach(([n,v],i)=>{const slot=min+v*sc,h=Math.max(3,v*sc+8),y0=y+(slot-h)/2,mh=v/T*mid,x0=L?lab+8:W-lab-8,x1=L?cx-fw/2:cx+fw/2,c=(x0+x1)/2;
+   s+=`<g tabindex="0" role="button" data-k="${k+i}" class="${sel==k+i?'on':''}" aria-label="${n}, ${m(v)}"><rect class="hit" x="${L?0:x1}" y="${y+1}" width="${L?x1:W-x1}" height="${slot-2}" fill="transparent"/>
+<path class="rib" d="M${x0},${y0}C${c},${y0} ${c},${yy} ${x1},${yy}V${yy+mh}C${c},${yy+mh} ${c},${y0+h} ${x0},${y0+h}Z"/>
+<text x="${L?0:W}" y="${y+slot/2-2}" text-anchor="${L?'start':'end'}">${n}<tspan class="amt" x="${L?0:W}" dy="16">${m(v)}</tspan></text></g>`;y+=slot;yy+=mh})};
+ side(IN,'i');side(OUT,'o');
+ const x=cx-fw/2,hs=fw<50?5:9;s+=`<rect x="${x}" y="${my-14}" width="${fw}" height="${mid+28}" rx="3" fill="#23090d"/>`;
+ for(let y=my-8;y<my+mid+6;y+=hs*2)s+=`<rect x="${x+4}" y="${y}" width="${hs}" height="${hs}" rx="1.5" fill="#fff"/><rect x="${x+fw-4-hs}" y="${y}" width="${hs}" height="${hs}" rx="1.5" fill="#fff"/>`;
+ s+=`<text transform="translate(${cx+ (fw<50?7:11)},${H/2}) rotate(-90)" text-anchor="middle" style="font:400 ${fw<50?20:32}px 'League Gothic','Arial Narrow',sans-serif">Terminator 3 cost $187.3 million</text>`;
+ flow.innerHTML=s};
+const pick=e=>{const g=e.target.closest('[data-k]');if(!g)return;sel=g.dataset.k;flow.querySelectorAll('[data-k]').forEach(n=>n.classList.toggle('on',n==g));say()};
+flow.addEventListener('click',pick);flow.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}});
+say();const ro=new ResizeObserver(draw);ro.observe(flow);
+/* who */
+$('who').innerHTML=[
+['Studios',0,100,'Up to all of it','Cash from their own business, for films they will own and release themselves.','All the income, for decades. Studios often split the risk: Legendary put up half the cost of Warner Bros. films in a $500 million, 25-film deal in 2005.'],
+['Streamers',0,100,'Up to all of it','The full cost, plus a premium. For series in 2018 this was reported at around 30%.','Complete ownership. The makers get a guaranteed profit and give up most of the upside of a hit.'],
+['Distributors',15,40,'15% to 40%','A promise to pay a set price for one territory. Banks lend cash against the contract.','The right to release the film there and keep what it earns.'],
+['Governments',10,40,'10% to 40%','Tax credits, rebates and grants.','Jobs and spending in their area. Credits are not repaid.'],
+['Banks',10,20,'10% to 20% as a gap loan','Loans against pre-sales and tax credits, and a riskier “gap” loan against territories not yet sold.','Interest and fees, and a place near the front of the line. They usually insist on a completion bond, an insurer\'s promise that the film will be finished. It costs roughly 2% to 5% of the budget.'],
+['Private investors',20,60,'20% to 60%','Equity: cash with no guarantee.','Their money back plus 10% to 20%, then usually half of any profit. Everyone else is paid first.']
+].map(([n,a,b,r,g,w])=>`<div><div><h3>${n}</h3></div><p><i>What they put in</i>${g}</p><p><i>What they want</i>${w}</p><div><i>Share of an independent budget</i>${a?`<div class="range"><span style="left:${a}%;width:${b-a}%"></span></div>`:''}<b>${a?r:'Usually buys or funds the film outright'}</b></div></div>`).join('');
+/* calculator */
+const S={bud:10,tax:20,pre:30,gap:10,box:15,mkt:5},ids=Object.keys(S);
+const PR=[['Quiet release',.4],['Modest run',1.5],['Breakout hit',6]];
+$('presets').innerHTML=PR.map(([n],i)=>`<button id="p${i}" aria-pressed="false">${n}</button>`).join('');
+const calc=()=>{
+ const {bud,tax,pre,gap,box,mkt}=S,eq=bud*(100-tax-pre-gap)/100,gl=bud*gap/100,gd=gl*1.12;
+ const cin=box*.5,anc=cin*.5,gross=cin+anc,fee=gross*.25;let r=gross-fee;
+ const take=x=>{const p=Math.min(x,Math.max(0,r));r-=p;return p};
+ const pm=take(mkt),pg=take(gd),pe=take(eq*1.2),prof=r;
+ return{eq,gl,gd,cin,anc,gross,fee,pm,pg,pe,prof,inv:pe+(eq?prof/2:0),be:(mkt+gd+eq)/.75/.75}};
+const show=()=>{
+ ids.forEach(i=>{$(i).value=S[i];$('o-'+i).textContent=/tax|pre|gap/.test(i)?S[i]+'%':m(S[i])});
+ const c=calc(),sh=[S.tax,S.pre,S.gap,100-S.tax-S.pre-S.gap];
+ $('stack').innerHTML=sh.map(v=>`<span style="width:${v}%"></span>`).join('');
+ $('keys').innerHTML=['Tax credits','Pre-sales','Gap loan','Investors'].map((n,i)=>`<div><b>${m(S.bud*sh[i]/100)}</b>${n}, ${sh[i]}%</div>`).join('');
+ const cents=c.eq?Math.round(c.inv/c.eq*100):0;
+ $('verdict').textContent=c.eq<.001?'No investors here. The film is fully covered by credits, pre-sales and loans, which is rare.':
+  (cents<100?`Investors get back ${cents} cents of every dollar.`:`Investors get back $${(c.inv/c.eq).toFixed(2)} for every dollar.`)+` They break even at ${m(c.be)} in ticket sales, ${(c.be/S.bud).toFixed(1)} times the budget.`;
+ const pot=S.box+c.anc||1,st=(p,o)=>o<.001?'Nothing owed':p>=o-.001?'Paid in full':`Owed ${m(o)}, so ${m(o-p)} short`;
+ $('fall').innerHTML=[['Cinemas',c.cin,'Half of ticket sales'],['Distributor\'s fee',c.fee,`25% of the ${m(c.gross)} that reaches it, including streaming and TV`],['Marketing and release costs',c.pm,st(c.pm,S.mkt)],['Gap loan and interest',c.pg,st(c.pg,c.gd)],['Investors',c.pe,st(c.pe,c.eq*1.2),1],['Profit, split between investors and producers',c.prof,c.prof>.001?(c.eq?`${m(c.prof/2)} each`:'All to the producers'):'None',1]]
+ .map(([n,v,t,k])=>`<div class="row ${k?'inv':''}"><span>${n}</span><em>${m(v)}</em><div class="t"><span style="width:${v/pot*100}%"></span></div><small>${t}</small></div>`).join('');
+ PR.forEach(([,x],i)=>$('p'+i).setAttribute('aria-pressed',Math.abs(S.box-Math.min(200,Math.round(S.bud*x*2)/2))<.01))};
+ids.forEach(i=>$(i).addEventListener('input',e=>{S[i]=+e.target.value;show()}));
+PR.forEach(([,x],i)=>$('p'+i).addEventListener('click',()=>{S.box=Math.min(200,Math.round(S.bud*x*2)/2);show()}));
+/* budgets */
+const F=[['Unbreakable','2000, $74M'],['Tomb Raider 2','2003, $118M'],['Terminator 3','2003, $187M'],['Spider-Man 2','2004, $202M']];
+const B=[['Rights and script',5,4,19.7,30],['Producers',1.88,4,10,15],['Director',5.08,5,5,10],['Cast',35.07,17.25,35,30],['The shoot',26.21,67,58,45],['Visual effects',1,13,20,65],['Editing, post and music',null,7.9,6,7],['Overhead and other',null,null,33.6,null]];
+let usd=false;const tot=[1,2,3,4].map(k=>B.reduce((a,r)=>a+(r[k]||0),0)),mx=[1,2,3,4].map(k=>Math.max(...B.map(r=>r[k]||0)));
+const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
+ $('m-share').setAttribute('aria-pressed',!usd);$('m-usd').setAttribute('aria-pressed',usd)};
+$('m-share').onclick=()=>{usd=false;bud()};$('m-usd').onclick=()=>{usd=true;bud()};bud();
+$('rcpt').innerHTML+=[['Catered meals','1,400,000'],['First-aid technicians','615,044'],['Train','348,750'],['“Courtesies”, “gratuities” and “local bribes” in Morocco','237,386'],['Pyrotechnic equipment','200,200'],['Fake solar panels','152,425'],['Bottled water','105,556'],['Walkie-talkies','102,884'],['Cleaning and laundry','43,850'],['Skeletons','16,744'],['Plane crash scene, 46 seconds, cut from the film','2,000,000+']].map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('');
+$('split').innerHTML=[['Writers, producers, director, stars',16,26],['Production',56,74,1],['Post-production',7,13],['Insurance, legal, other',1,8]].map(([n,a,b,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${a}% to ${b}%</em><div class="t"><span style="left:${a}%;width:${b-a}%"></span></div></div>`).join('');
+$('steps').innerHTML=[['Development','Buy the rights, write and rewrite the script, attach a director and stars.','Paid by the producer or a studio. Most projects stop here and the money is gone.'],
+['Pre-production','Hire the crew, scout locations, build sets, schedule every day.','Financing has to close about now. Some stars are owed their fee even if the film collapses, a deal called “pay or play”.'],
+['The shoot','Hundreds of people on the payroll at once. Terminator 3 was scheduled for 19 weeks.','The most expensive stretch. Overruns come out of the contingency, commonly 10%, and then the bond company can step in.'],
+['Post-production','Editing, visual effects, sound and music.','For effects-heavy films this can cost as much as the shoot, or more.'],
+['Delivery and release','The finished film goes to distributors, who market it.','Pre-sale buyers pay most of what they owe now, often 80%. Loans are repaid. Then everyone waits for the audience.']].map(([h,a,b])=>`<li><h3>${h}</h3><p>${a}</p><p><b>The money.</b> ${b}</p></li>`).join('');
+$('credits').innerHTML=[['UK, smaller independent films',53,'About 40% after tax. Full rate for budgets up to £15 million.',1],['California',35,'Raised from a 20% to 25% base in July 2025, with $750 million a year available.'],['UK, other films',34,'About 25.5% after tax.'],['Ireland',32,'Up to 40% for smaller Irish-qualifying films.'],['New York',30,'An extra 10% is possible for filming upstate.'],['Georgia',30,'20%, plus 10% for showing the state\'s logo. No annual cap.']].map(([n,v,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${v}%</em><div class="t"><span style="left:0;width:${v/60*100}%"></span></div><small>${t}</small></div>`).join('');
+$('steps2').innerHTML=[['Tickets sold worldwide',373.2,0,''],['Kept by cinemas and sales taxes',204.2,169,''],['Reaches the studio',169,0,''],['Spent marketing the cinema release',98,71,''],['Left from cinemas',71,0,'Less than half of the average $150.6 million budget.',1],['Home video income',134.3,0,'Before its own marketing and disc costs.'],['Television income',86.9,0,'']].map(([n,v,l,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${m(v)}</em><div class="t"><span style="left:${l/3.732}%;width:${v/3.732}%"></span></div>${t?`<small>${t}</small>`:''}</div>`).join('');
+$('src').innerHTML=[['Terminator 3 funding and star deal','Slate, 2005','https://slate.com/culture/2005/05/how-schwarzenegger-raked-in-the-bucks-on-terminator-3.html'],
+['Four itemized budgets. The Terminator 3 rights figure uses Slate\'s $14.5 million, which makes the lines add up','Wikipedia, Film budgeting','https://en.wikipedia.org/wiki/Film_budgeting'],
+['Terminator 3 overhead','Wikipedia','https://en.wikipedia.org/wiki/Terminator_3:_Rise_of_the_Machines'],
+['Sahara\'s budget','Los Angeles Times report in The Spokesman-Review, 2007','https://www.spokesman.com/stories/2007/apr/22/and-now-the-big-picture'],
+['Split of 107 budgets','Stephen Follows, 2019','https://stephenfollows.com/how-do-film-budgets-change-as-they-grow/'],
+['Average costs and income of 29 blockbusters','Stephen Follows, 2016','https://stephenfollows.com/how-movies-make-money-hollywood-blockbusters/'],
+['Usual share from each funding source','Vitrina, 2026','https://vitrina.ai/blog/how-film-financing-works-independent-filmmakers/'],
+['Bonds, contingency, investor returns','DFI Rentals','https://www.dfirentals.com/news/how-do-indie-films-get-financed-equity-gap-loans-tax-credits-completion-bonds'],
+['Basis for the calculator\'s release assumptions, and pre-sale payment terms','The Business of Entertainment','https://thebusinessofentertainment.substack.com/p/equity-the-last-position-in-line'],
+['Studio co-financing deals','Media Capital Technologies','https://medium.com/media-capital-technologies/slate-co-financing-mitigating-risk-and-generating-long-term-returns-3459f1aea060'],
+['Streamer cost-plus deals','CNBC, 2018','https://www.cnbc.com/2018/08/15/netflix-cost-plus-model-tv-shows-revenue-upside.html'],
+['UK credit rates','GOV.UK','https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax'],
+['California credit','Entertainment Partners','https://www.ep.com/blog/california-expands-film-tax-incentive-to-%24750m-in-2025-to-keep-productions-at-home-in-hollywood/'],
+['Georgia credit','Georgia.org','https://georgia.org/industries/film/incentives'],
+['New York, Ireland and how credits are sold','Entertainment Partners','https://www.ep.com/blog/indie-film-tax-credits-incentives-guide/'],
+['Harry Potter statement','SlashFilm','https://www.slashfilm.com/509987/insane-studio-accounting-warner-bros-claims-167-million-loss-over-harry-potter-and-the-order-of-the-phoenix/']].map(([a,b,u])=>`<li>${a}: <a href="${u}">${b}</a></li>`).join('');
+show();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,usd,sel}));
+hot?.ready?.(d=>{if(!d?.S)return;ids.forEach(i=>{if(Number.isFinite(d.S[i]))S[i]=d.S[i]});usd=!!d.usd;if(/^(i[0-4]|o[0-7])$/.test(d.sel))sel=d.sel;show();bud();say();draw()});
+}</script>
+</body></html>
