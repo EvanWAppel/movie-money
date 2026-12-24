@@ -45,3 +45,11 @@ before merge; `main` was never affected. **Chose** deleting and recreating the r
 old commit reachable by SHA until GitHub garbage-collects it, and untracking it going forward,
 which leaves it in history. **Cost:** PR #1 was reopened fresh. Branch protection was re-applied,
 and the old SHA returns 422. `.wrangler/` and `node_modules/` are now in `.gitignore`.
+
+## D-008 — Custom domain is the only URL · 2026-12-24 · confirmed 2026-12-24
+**Chose** `workers_dev: false` and `preview_urls: false` in `wrangler.jsonc`, so
+`movie-money.evanappel.me` is the only address. **Rejected** leaving them to the dashboard
+switch: `wrangler deploy` re-enabled `workers.dev` on the first build, which curl confirmed.
+**Cost:** no PR previews. Check changes locally instead. Workers Builds preview builds are switched
+off in the dashboard too. `wrangler preview` needs a `previews` block in the config, and the first
+PR build failed without one (build 055efa56, 2026-12-24).
