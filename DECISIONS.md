@@ -36,3 +36,12 @@ no script), connected through Workers Builds: merges to `main` deploy, PRs get p
 **Rejected** Pages, because the dashboard no longer offers a Pages Git flow for new projects
 (Evan, 2026-12-24). **Cost:** Workers Builds creates an API token for its own deploys. Cloudflare
 holds it; it is never in the repo or the page. The repo gains one config file.
+
+## D-007 — Delete and recreate the repo to scrub leaked `wrangler dev` state · 2026-12-24 · confirmed 2026-12-24
+A `git add -A` after a local `wrangler dev` run committed `.wrangler/` (19 files) to the public
+`tests` branch. `.wrangler/cache/cf.json` held approximate location and ISP. Review caught it
+before merge; `main` was never affected. **Chose** deleting and recreating the repo (day-old,
+0 forks, nothing connected yet). **Rejected** force-pushing a rewritten branch, which leaves the
+old commit reachable by SHA until GitHub garbage-collects it, and untracking it going forward,
+which leaves it in history. **Cost:** PR #1 was reopened fresh. Branch protection was re-applied,
+and the old SHA returns 422. `.wrangler/` and `node_modules/` are now in `.gitignore`.
