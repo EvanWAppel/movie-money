@@ -15,8 +15,8 @@ Live at **https://movie-money.evanappel.me** by end of the weekend (2026-12-27).
 
 | Area | Decision |
 |---|---|
-| Host | Cloudflare Pages (DNS already on Cloudflare) |
-| Deploy | Pages Git integration: merges to `main` deploy, PRs get preview URLs. No build command; output dir `site`. No API token. |
+| Host | Cloudflare Worker serving static assets from `site/` (D-006; was Pages) |
+| Deploy | Workers Builds: merges to `main` deploy, PRs get preview builds. `wrangler.jsonc` points assets at `./site`; no build command. |
 | Repo | `EvanWAppel/movie-money`, **public**, standard branch protection on `main` |
 | Content | Ship as-is. Figures already checked by Evan, so tests check internal consistency only, not truth. |
 | Cleanup | Remove claude.ai leftovers (`claude:search` meta, `window.claude?.hot` hook). A test keeps them out. |

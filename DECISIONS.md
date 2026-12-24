@@ -28,3 +28,11 @@ blocks that the page parses at load and pytest reads with stdlib `json`. **Rejec
 regex-scraping the JS arrays. **Why:** the consistency tests read the same data the page
 renders, and a formatting change can't silently break them. **Cost:** a one-time refactor of
 the inline script; the rendered page must stay identical.
+
+## D-006 — Cloudflare Worker with static assets, replacing Pages · 2026-12-24 · confirmed 2026-12-24
+**Supersedes** D-001's Pages choice and D-002's no-token clause. Cloudflare is still the host.
+**Chose** a Worker that serves only static files (`wrangler.jsonc` → `assets.directory = ./site`,
+no script), connected through Workers Builds: merges to `main` deploy, PRs get preview builds.
+**Rejected** Pages, because the dashboard no longer offers a Pages Git flow for new projects
+(Evan, 2026-12-24). **Cost:** Workers Builds creates an API token for its own deploys. Cloudflare
+holds it; it is never in the repo or the page. The repo gains one config file.
