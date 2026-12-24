@@ -14,7 +14,7 @@ All groups run **linear**. G2's tasks are separate test files, but every fix lan
 - [x] T-04 Asset-allowlist tests
 - [x] T-05 No-artifact-leftovers test → remove `claude:search` meta and `window.claude` hook
 - [x] T-06 Internal-consistency tests (T3 flow, four budgets, box-office waterfall)
-- [ ] T-07 Source-link check, `@pytest.mark.network`
+- [x] T-07 Source-link check, `@pytest.mark.network`
 
 ## G3 — Ship
 - [ ] T-08 Create public repo `EvanWAppel/movie-money`, push, apply branch protection *(needs Evan's go-ahead)*
