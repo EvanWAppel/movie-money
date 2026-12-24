@@ -6,8 +6,8 @@ All groups run **linear**. G2's tasks are separate test files, but every fix lan
 `site/index.html`, so they aren't independent enough to fan out.
 
 ## G1 — Scaffold
-- [ ] T-01 `uv init` (no package), `uv add --dev pytest ruff ty`, prek hooks (ruff, ty, pytest)
-- [ ] T-02 `tests/conftest.py` fixtures: page source, parsed HTML, inline script text
+- [x] T-01 `uv init` (no package), `uv add --dev pytest ruff ty`, prek hooks (ruff, ty, pytest)
+- [x] T-02 `tests/conftest.py` fixtures: page source, parsed HTML, inline script text
 
 ## G2 — Tests + fixes (TDD)
 - [ ] T-03 Structure tests
