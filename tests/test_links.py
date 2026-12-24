@@ -1,34 +1,37 @@
 """Every cited source still answers. Opt-in: `uv run pytest -m network`."""
 
-import json
 import logging
 import urllib.error
 import urllib.request
 
 import pytest
-from conftest import PAGE, Page
+from conftest import PAGE, load_data, parse
 
 log = logging.getLogger(__name__)
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko)"
 
+# Parametrize needs the URLs at collection time. If the data block is broken, keep the
+# exception and re-raise it inside a test, so it reports as a failure, not a collection crash.
+try:
+    URLS: list[str | None] = [row[2] for row in load_data(parse(PAGE.read_text(encoding="utf-8")))["sources"]]
+    LOAD_ERROR: Exception | None = None
+except Exception as e:  # noqa: BLE001 — re-raised inside test_source_resolves
+    URLS, LOAD_ERROR = [None], e
 
-def source_urls() -> list[str]:
-    page = Page()
-    page.feed(PAGE.read_text(encoding="utf-8"))
-    (block,) = page.find("script", type="application/json", id="data")
-    return [row[2] for row in json.loads(block.text)["sources"]]
 
-
-def test_sources_present() -> None:
-    urls = source_urls()
+def test_sources_present(data: dict) -> None:
+    urls = [row[2] for row in data["sources"]]
     assert urls and all(u.startswith("https://") for u in urls)
     assert len(urls) == len(set(urls)), "duplicate source URL"
 
 
 @pytest.mark.network
-@pytest.mark.parametrize("url", source_urls())
-def test_source_resolves(url: str) -> None:
+@pytest.mark.parametrize("url", URLS)
+def test_source_resolves(url: str | None) -> None:
+    if LOAD_ERROR is not None:
+        raise LOAD_ERROR
+    assert url is not None
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:

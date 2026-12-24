@@ -18,6 +18,26 @@ def test_external_resources_allowlisted(page: Page) -> None:
     assert hosts <= ALLOWED_HOSTS, f"unexpected hosts: {sorted(hosts - ALLOWED_HOSTS)}"
 
 
+CSS_URL = re.compile(r"""url\(\s*['"]?([^'")\s]+)|@import\s+['"]([^'"]+)""")
+
+
+def hosts_of(urls: list[str]) -> set[str]:
+    return {h for u in urls if (h := urlparse(u).hostname)}
+
+
+def test_css_loads_allowlisted(page: Page, script: str) -> None:
+    css = [t.text for t in page.find("style")]
+    css += [s for t in page.tags if (s := t.attrs.get("style"))]
+    css.append(script)  # style strings the script writes into the DOM
+    urls = [a or b for c in css for a, b in CSS_URL.findall(c)]
+    assert hosts_of(urls) <= ALLOWED_HOSTS, f"unexpected hosts: {sorted(hosts_of(urls) - ALLOWED_HOSTS)}"
+
+
+def test_srcset_allowlisted(page: Page) -> None:
+    urls = [c.split()[0] for t in page.tags if (s := t.attrs.get("srcset")) for c in s.split(",") if c.strip()]
+    assert hosts_of(urls) <= ALLOWED_HOSTS
+
+
 def test_no_external_script_tags(page: Page) -> None:
     assert not [t for t in page.find("script") if "src" in t.attrs]
 

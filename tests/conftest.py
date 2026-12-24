@@ -22,7 +22,7 @@ class Tag:
 
 @dataclass
 class Page(HTMLParser):
-    """Flat list of start tags, with the text inside <script>, <title> and headings."""
+    """Flat list of start tags, with the text inside <script>, <style>, <title> and headings."""
 
     tags: list[Tag] = field(default_factory=list)
     doctype: str | None = None
@@ -37,7 +37,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = Tag(tag, dict(attrs))
         self.tags.append(t)
-        if tag in {"script", "title", "h1", "h2", "h3"}:
+        if tag in {"script", "style", "title", "h1", "h2", "h3"}:
             self._open = t
 
     def handle_endtag(self, tag: str) -> None:
@@ -56,6 +56,19 @@ class Page(HTMLParser):
         ]
 
 
+def parse(html: str) -> Page:
+    p = Page()
+    p.feed(html)
+    p.close()
+    return p
+
+
+def load_data(page: Page) -> dict:
+    """Figures the page renders, from <script type="application/json" id="data">."""
+    (block,) = page.find("script", type="application/json", id="data")
+    return json.loads(block.text)
+
+
 @pytest.fixture(scope="session")
 def html() -> str:
     log.info("reading %s", PAGE)
@@ -64,10 +77,7 @@ def html() -> str:
 
 @pytest.fixture(scope="session")
 def page(html: str) -> Page:
-    p = Page()
-    p.feed(html)
-    p.close()
-    return p
+    return parse(html)
 
 
 @pytest.fixture(scope="session")
@@ -79,6 +89,4 @@ def script(page: Page) -> str:
 
 @pytest.fixture(scope="session")
 def data(page: Page) -> dict:
-    """Figures the page renders, from <script type="application/json" id="data">."""
-    (block,) = page.find("script", type="application/json", id="data")
-    return json.loads(block.text)
+    return load_data(page)

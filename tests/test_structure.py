@@ -35,3 +35,20 @@ def test_script_ids_exist(page: Page, script: str) -> None:
     have = {t.attrs["id"] for t in page.tags if t.attrs.get("id")}
     assert wanted, "no $('id') lookups found; did the helper get renamed?"
     assert wanted <= have, f"missing ids: {sorted(wanted - have)}"
+
+
+def test_calculator_ids_exist(page: Page, script: str) -> None:
+    """Sliders and their outputs are looked up as $(i) and $('o-'+i) over the keys of S."""
+    m = re.search(r"const S=\{([^}]*)\}", script)
+    assert m, "calculator state S not found"
+    keys = re.findall(r"(\w+):", m.group(1))
+    have = {t.attrs["id"] for t in page.tags if t.attrs.get("id")}
+    assert keys
+    missing = [i for k in keys for i in (k, f"o-{k}") if i not in have]
+    assert not missing, f"missing ids: {missing}"
+
+
+def test_preset_buttons_get_the_ids_they_are_looked_up_by(script: str) -> None:
+    """$('p'+i) finds buttons the script itself creates from PR."""
+    assert "$('p'+i)" in script
+    assert 'PR.map(([n],i)=>`<button id="p${i}"' in script

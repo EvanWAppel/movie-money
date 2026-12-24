@@ -33,7 +33,7 @@ def test_t3_reported_sources_match_footer(html: str, data: dict) -> None:
     (unreported,) = [r for r in data["flow_in"] if r[0] == "Not reported"]
     assert sum(map(money, reported)) == approx(160)
     assert "sources add up to $160 million" in html
-    assert f"the last ${money(unreported)} million" in html
+    assert f"the last ${money(unreported):g} million" in html
 
 
 def test_t3_presales_match_hero(html: str, data: dict) -> None:
@@ -78,3 +78,22 @@ def test_box_office_bar_scale_is_ticket_total(script: str, data: dict) -> None:
     """Bars are drawn as a percentage of worldwide tickets; the divisor must match."""
     tickets = money(data["box_office"][0])
     assert f"/{tickets / 100:g}" in script
+
+
+def test_t3_script_constants_match_data(script: str, data: dict) -> None:
+    """The flow's ribbon scale (T) and the "% of the budget" divisor are typed into the script."""
+    total = sum(map(money, data["flow_in"]))
+    assert f"T={total:g};" in script
+    assert f"Math.round(v/{total / 100:g})" in script
+
+
+def test_budget_bar_scales_cover_largest_value(script: str, data: dict) -> None:
+    """Budget bars divide by fixed maxima; a bigger figure would draw past 100% width."""
+    m = re.search(r"usd\?v/(\d+(?:\.\d+)?)\*100:p/(\d+(?:\.\d+)?)\*100", script)
+    assert m, "budget bar scale expression not found"
+    usd_scale, share_scale = map(float, m.groups())
+    lines, cols = data["budget_lines"], range(1, len(data["budget_films"]) + 1)
+    totals = {c: sum(r[c] or 0 for r in lines) for c in cols}
+    cells = [(r[c], r[c] / totals[c] * 100) for r in lines for c in cols if r[c] is not None]
+    assert max(v for v, _ in cells) <= usd_scale
+    assert max(p for _, p in cells) <= share_scale
