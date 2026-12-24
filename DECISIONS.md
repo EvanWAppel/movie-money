@@ -28,3 +28,20 @@ blocks that the page parses at load and pytest reads with stdlib `json`. **Rejec
 regex-scraping the JS arrays. **Why:** the consistency tests read the same data the page
 renders, and a formatting change can't silently break them. **Cost:** a one-time refactor of
 the inline script; the rendered page must stay identical.
+
+## D-006 — Cloudflare Worker with static assets, replacing Pages · 2026-12-24 · confirmed 2026-12-24
+**Supersedes** D-001's Pages choice and D-002's no-token clause. Cloudflare is still the host.
+**Chose** a Worker that serves only static files (`wrangler.jsonc` → `assets.directory = ./site`,
+no script), connected through Workers Builds: merges to `main` deploy, PRs get preview builds.
+**Rejected** Pages, because the dashboard no longer offers a Pages Git flow for new projects
+(Evan, 2026-12-24). **Cost:** Workers Builds creates an API token for its own deploys. Cloudflare
+holds it; it is never in the repo or the page. The repo gains one config file.
+
+## D-007 — Delete and recreate the repo to scrub leaked `wrangler dev` state · 2026-12-24 · confirmed 2026-12-24
+A `git add -A` after a local `wrangler dev` run committed `.wrangler/` (19 files) to the public
+`tests` branch. `.wrangler/cache/cf.json` held approximate location and ISP. Review caught it
+before merge; `main` was never affected. **Chose** deleting and recreating the repo (day-old,
+0 forks, nothing connected yet). **Rejected** force-pushing a rewritten branch, which leaves the
+old commit reachable by SHA until GitHub garbage-collects it, and untracking it going forward,
+which leaves it in history. **Cost:** PR #1 was reopened fresh. Branch protection was re-applied,
+and the old SHA returns 422. `.wrangler/` and `node_modules/` are now in `.gitignore`.

@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How movies get paid for</title>
-<meta name="claude:search" content="An interactive explainer on film finance: who pays for a movie, what the money buys, and who gets paid back first. Follow Terminator 3's budget through a flow diagram, compare four real budgets, and use sliders to fund and release an independent film. Red, white and butter-yellow cinema look. Also known as a movie budget breakdown or recoupment waterfall calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Public+Sans:wght@400;600;750&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -202,22 +201,105 @@ footer ul{columns:1}}
 <p class="note" style="color:#ffdcd9;margin-top:18px">Film budgets are often leaked or reported second-hand, so treat figures as close rather than exact. Terminator 3's sources add up to $160 million and its budget was $187.3 million; reports do not say how the last $27.3 million was covered. Checked December 2026.</p>
 </footer>
 
+<script type="application/json" id="data">{
+"flow_in":[
+["Sony", 77.4, "Sony bought the rights to release the film everywhere except North America and Japan. This is a pre-sale: a distributor commits money for a territory before the film exists."],
+["Warner Bros.", 51.6, "Warner Bros. bought the North American rights. That is a second pre-sale, covering the film's biggest single market."],
+["Toho-Towa", 20, "A Japanese distributor bought the rights for Japan alone."],
+["Tax shelter", 11, "The production company transferred the copyright to German investors, who could deduct the film from their taxes. That earned the film $11 million."],
+["Not reported", 27.3, "Reported sources add up to $160 million. Published accounts do not say how the rest of the final budget was covered."]],
+"flow_out":[
+["Rights, script", 19.7, "$14.5 million just for the right to make a Terminator sequel, plus $5.2 million to develop the script."],
+["Producers", 10, "Fees for the producers who assembled the deal and ran the production."],
+["Director", 5, "Jonathan Mostow's fee."],
+["Cast", 35, "Arnold Schwarzenegger was guaranteed $29.25 million, plus $1.5 million in perks and a 20% share of profits. The rest of the principal cast shared $3.85 million."],
+["The shoot", 58, "Crew, sets, locations, stunts, cameras and transport."],
+["Visual effects", 20, "Digital and physical effects work."],
+["Edit and music", 6, "$4 million for post-production and $2 million for music."],
+["Overhead, other", 33.6, "Everything else. About $20 million of the final cost was production overhead."]],
+"who":[
+["Studios", 0, 100, "Up to all of it", "Cash from their own business, for films they will own and release themselves.", "All the income, for decades. Studios often split the risk: Legendary put up half the cost of Warner Bros. films in a $500 million, 25-film deal in 2005."],
+["Streamers", 0, 100, "Up to all of it", "The full cost, plus a premium. For series in 2018 this was reported at around 30%.", "Complete ownership. The makers get a guaranteed profit and give up most of the upside of a hit."],
+["Distributors", 15, 40, "15% to 40%", "A promise to pay a set price for one territory. Banks lend cash against the contract.", "The right to release the film there and keep what it earns."],
+["Governments", 10, 40, "10% to 40%", "Tax credits, rebates and grants.", "Jobs and spending in their area. Credits are not repaid."],
+["Banks", 10, 20, "10% to 20% as a gap loan", "Loans against pre-sales and tax credits, and a riskier “gap” loan against territories not yet sold.", "Interest and fees, and a place near the front of the line. They usually insist on a completion bond, an insurer's promise that the film will be finished. It costs roughly 2% to 5% of the budget."],
+["Private investors", 20, 60, "20% to 60%", "Equity: cash with no guarantee.", "Their money back plus 10% to 20%, then usually half of any profit. Everyone else is paid first."]],
+"budget_films":[
+["Unbreakable", "2000, $74M"],
+["Tomb Raider 2", "2003, $118M"],
+["Terminator 3", "2003, $187M"],
+["Spider-Man 2", "2004, $202M"]],
+"budget_lines":[
+["Rights and script", 5, 4, 19.7, 30],
+["Producers", 1.88, 4, 10, 15],
+["Director", 5.08, 5, 5, 10],
+["Cast", 35.07, 17.25, 35, 30],
+["The shoot", 26.21, 67, 58, 45],
+["Visual effects", 1, 13, 20, 65],
+["Editing, post and music", null, 7.9, 6, 7],
+["Overhead and other", null, null, 33.6, null]],
+"receipt":[
+["Catered meals", "1,400,000"],
+["First-aid technicians", "615,044"],
+["Train", "348,750"],
+["“Courtesies”, “gratuities” and “local bribes” in Morocco", "237,386"],
+["Pyrotechnic equipment", "200,200"],
+["Fake solar panels", "152,425"],
+["Bottled water", "105,556"],
+["Walkie-talkies", "102,884"],
+["Cleaning and laundry", "43,850"],
+["Skeletons", "16,744"],
+["Plane crash scene, 46 seconds, cut from the film", "2,000,000+"]],
+"split":[
+["Writers, producers, director, stars", 16, 26],
+["Production", 56, 74, 1],
+["Post-production", 7, 13],
+["Insurance, legal, other", 1, 8]],
+"stages":[
+["Development", "Buy the rights, write and rewrite the script, attach a director and stars.", "Paid by the producer or a studio. Most projects stop here and the money is gone."],
+["Pre-production", "Hire the crew, scout locations, build sets, schedule every day.", "Financing has to close about now. Some stars are owed their fee even if the film collapses, a deal called “pay or play”."],
+["The shoot", "Hundreds of people on the payroll at once. Terminator 3 was scheduled for 19 weeks.", "The most expensive stretch. Overruns come out of the contingency, commonly 10%, and then the bond company can step in."],
+["Post-production", "Editing, visual effects, sound and music.", "For effects-heavy films this can cost as much as the shoot, or more."],
+["Delivery and release", "The finished film goes to distributors, who market it.", "Pre-sale buyers pay most of what they owe now, often 80%. Loans are repaid. Then everyone waits for the audience."]],
+"credits":[
+["UK, smaller independent films", 53, "About 40% after tax. Full rate for budgets up to £15 million.", 1],
+["California", 35, "Raised from a 20% to 25% base in July 2025, with $750 million a year available."],
+["UK, other films", 34, "About 25.5% after tax."],
+["Ireland", 32, "Up to 40% for smaller Irish-qualifying films."],
+["New York", 30, "An extra 10% is possible for filming upstate."],
+["Georgia", 30, "20%, plus 10% for showing the state's logo. No annual cap."]],
+"box_office":[
+["Tickets sold worldwide", 373.2, 0, ""],
+["Kept by cinemas and sales taxes", 204.2, 169, ""],
+["Reaches the studio", 169, 0, ""],
+["Spent marketing the cinema release", 98, 71, ""],
+["Left from cinemas", 71, 0, "Less than half of the average $150.6 million budget.", 1],
+["Home video income", 134.3, 0, "Before its own marketing and disc costs."],
+["Television income", 86.9, 0, ""]],
+"sources":[
+["Terminator 3 funding and star deal", "Slate, 2005", "https://slate.com/culture/2005/05/how-schwarzenegger-raked-in-the-bucks-on-terminator-3.html"],
+["Four itemized budgets. The Terminator 3 rights figure uses Slate's $14.5 million, which makes the lines add up", "Wikipedia, Film budgeting", "https://en.wikipedia.org/wiki/Film_budgeting"],
+["Terminator 3 overhead", "Wikipedia", "https://en.wikipedia.org/wiki/Terminator_3:_Rise_of_the_Machines"],
+["Sahara's budget", "Los Angeles Times report in The Spokesman-Review, 2007", "https://www.spokesman.com/stories/2007/apr/22/and-now-the-big-picture"],
+["Split of 107 budgets", "Stephen Follows, 2019", "https://stephenfollows.com/how-do-film-budgets-change-as-they-grow/"],
+["Average costs and income of 29 blockbusters", "Stephen Follows, 2016", "https://stephenfollows.com/how-movies-make-money-hollywood-blockbusters/"],
+["Usual share from each funding source", "Vitrina, 2026", "https://vitrina.ai/blog/how-film-financing-works-independent-filmmakers/"],
+["Bonds, contingency, investor returns", "DFI Rentals", "https://www.dfirentals.com/news/how-do-indie-films-get-financed-equity-gap-loans-tax-credits-completion-bonds"],
+["Basis for the calculator's release assumptions, and pre-sale payment terms", "The Business of Entertainment", "https://thebusinessofentertainment.substack.com/p/equity-the-last-position-in-line"],
+["Studio co-financing deals", "Media Capital Technologies", "https://medium.com/media-capital-technologies/slate-co-financing-mitigating-risk-and-generating-long-term-returns-3459f1aea060"],
+["Streamer cost-plus deals", "CNBC, 2018", "https://www.cnbc.com/2018/08/15/netflix-cost-plus-model-tv-shows-revenue-upside.html"],
+["UK credit rates", "GOV.UK", "https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax"],
+["California credit", "Entertainment Partners", "https://www.ep.com/blog/california-expands-film-tax-incentive-to-%24750m-in-2025-to-keep-productions-at-home-in-hollywood/"],
+["Georgia credit", "Georgia.org", "https://georgia.org/industries/film/incentives"],
+["New York, Ireland and how credits are sold", "Entertainment Partners", "https://www.ep.com/blog/indie-film-tax-credits-incentives-guide/"],
+["Harry Potter statement", "SlashFilm", "https://www.slashfilm.com/509987/insane-studio-accounting-warner-bros-claims-167-million-loss-over-harry-potter-and-the-order-of-the-phoenix/"]]
+}</script>
 <script>{
 const $=i=>document.getElementById(i),m=(n,d=1)=>'$'+(+n.toFixed(d))+'M';
+const D=JSON.parse($('data').textContent);
 /* hero flow */
-const IN=[['Sony',77.4,'Sony bought the rights to release the film everywhere except North America and Japan. This is a pre-sale: a distributor commits money for a territory before the film exists.'],
-['Warner Bros.',51.6,'Warner Bros. bought the North American rights. That is a second pre-sale, covering the film\'s biggest single market.'],
-['Toho-Towa',20,'A Japanese distributor bought the rights for Japan alone.'],
-['Tax shelter',11,'The production company transferred the copyright to German investors, who could deduct the film from their taxes. That earned the film $11 million.'],
-['Not reported',27.3,'Reported sources add up to $160 million. Published accounts do not say how the rest of the final budget was covered.']];
-const OUT=[['Rights, script',19.7,'$14.5 million just for the right to make a Terminator sequel, plus $5.2 million to develop the script.'],
-['Producers',10,'Fees for the producers who assembled the deal and ran the production.'],
-['Director',5,'Jonathan Mostow\'s fee.'],
-['Cast',35,'Arnold Schwarzenegger was guaranteed $29.25 million, plus $1.5 million in perks and a 20% share of profits. The rest of the principal cast shared $3.85 million.'],
-['The shoot',58,'Crew, sets, locations, stunts, cameras and transport.'],
-['Visual effects',20,'Digital and physical effects work.'],
-['Edit and music',6,'$4 million for post-production and $2 million for music.'],
-['Overhead, other',33.6,'Everything else. About $20 million of the final cost was production overhead.']];
+const IN=D.flow_in;
+const OUT=D.flow_out;
 let sel='o3';
 const say=()=>{const [n,v,t]=(sel[0]=='i'?IN:OUT)[+sel[1]];$('say').innerHTML=`<b>${n}: ${m(v)} (${Math.round(v/1.873)}% of the budget)</b>${t}`};
 const flow=$('flow');
@@ -239,14 +321,7 @@ const pick=e=>{const g=e.target.closest('[data-k]');if(!g)return;sel=g.dataset.k
 flow.addEventListener('click',pick);flow.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}});
 say();const ro=new ResizeObserver(draw);ro.observe(flow);
 /* who */
-$('who').innerHTML=[
-['Studios',0,100,'Up to all of it','Cash from their own business, for films they will own and release themselves.','All the income, for decades. Studios often split the risk: Legendary put up half the cost of Warner Bros. films in a $500 million, 25-film deal in 2005.'],
-['Streamers',0,100,'Up to all of it','The full cost, plus a premium. For series in 2018 this was reported at around 30%.','Complete ownership. The makers get a guaranteed profit and give up most of the upside of a hit.'],
-['Distributors',15,40,'15% to 40%','A promise to pay a set price for one territory. Banks lend cash against the contract.','The right to release the film there and keep what it earns.'],
-['Governments',10,40,'10% to 40%','Tax credits, rebates and grants.','Jobs and spending in their area. Credits are not repaid.'],
-['Banks',10,20,'10% to 20% as a gap loan','Loans against pre-sales and tax credits, and a riskier “gap” loan against territories not yet sold.','Interest and fees, and a place near the front of the line. They usually insist on a completion bond, an insurer\'s promise that the film will be finished. It costs roughly 2% to 5% of the budget.'],
-['Private investors',20,60,'20% to 60%','Equity: cash with no guarantee.','Their money back plus 10% to 20%, then usually half of any profit. Everyone else is paid first.']
-].map(([n,a,b,r,g,w])=>`<div><div><h3>${n}</h3></div><p><i>What they put in</i>${g}</p><p><i>What they want</i>${w}</p><div><i>Share of an independent budget</i>${a?`<div class="range"><span style="left:${a}%;width:${b-a}%"></span></div>`:''}<b>${a?r:'Usually buys or funds the film outright'}</b></div></div>`).join('');
+$('who').innerHTML=D.who.map(([n,a,b,r,g,w])=>`<div><div><h3>${n}</h3></div><p><i>What they put in</i>${g}</p><p><i>What they want</i>${w}</p><div><i>Share of an independent budget</i>${a?`<div class="range"><span style="left:${a}%;width:${b-a}%"></span></div>`:''}<b>${a?r:'Usually buys or funds the film outright'}</b></div></div>`).join('');
 /* calculator */
 const S={bud:10,tax:20,pre:30,gap:10,box:15,mkt:5},ids=Object.keys(S);
 const PR=[['Quiet release',.4],['Modest run',1.5],['Breakout hit',6]];
@@ -272,39 +347,18 @@ const show=()=>{
 ids.forEach(i=>$(i).addEventListener('input',e=>{S[i]=+e.target.value;show()}));
 PR.forEach(([,x],i)=>$('p'+i).addEventListener('click',()=>{S.box=Math.min(200,Math.round(S.bud*x*2)/2);show()}));
 /* budgets */
-const F=[['Unbreakable','2000, $74M'],['Tomb Raider 2','2003, $118M'],['Terminator 3','2003, $187M'],['Spider-Man 2','2004, $202M']];
-const B=[['Rights and script',5,4,19.7,30],['Producers',1.88,4,10,15],['Director',5.08,5,5,10],['Cast',35.07,17.25,35,30],['The shoot',26.21,67,58,45],['Visual effects',1,13,20,65],['Editing, post and music',null,7.9,6,7],['Overhead and other',null,null,33.6,null]];
+const F=D.budget_films;
+const B=D.budget_lines;
 let usd=false;const tot=[1,2,3,4].map(k=>B.reduce((a,r)=>a+(r[k]||0),0)),mx=[1,2,3,4].map(k=>Math.max(...B.map(r=>r[k]||0)));
 const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
  $('m-share').setAttribute('aria-pressed',!usd);$('m-usd').setAttribute('aria-pressed',usd)};
 $('m-share').onclick=()=>{usd=false;bud()};$('m-usd').onclick=()=>{usd=true;bud()};bud();
-$('rcpt').innerHTML+=[['Catered meals','1,400,000'],['First-aid technicians','615,044'],['Train','348,750'],['“Courtesies”, “gratuities” and “local bribes” in Morocco','237,386'],['Pyrotechnic equipment','200,200'],['Fake solar panels','152,425'],['Bottled water','105,556'],['Walkie-talkies','102,884'],['Cleaning and laundry','43,850'],['Skeletons','16,744'],['Plane crash scene, 46 seconds, cut from the film','2,000,000+']].map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('');
-$('split').innerHTML=[['Writers, producers, director, stars',16,26],['Production',56,74,1],['Post-production',7,13],['Insurance, legal, other',1,8]].map(([n,a,b,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${a}% to ${b}%</em><div class="t"><span style="left:${a}%;width:${b-a}%"></span></div></div>`).join('');
-$('steps').innerHTML=[['Development','Buy the rights, write and rewrite the script, attach a director and stars.','Paid by the producer or a studio. Most projects stop here and the money is gone.'],
-['Pre-production','Hire the crew, scout locations, build sets, schedule every day.','Financing has to close about now. Some stars are owed their fee even if the film collapses, a deal called “pay or play”.'],
-['The shoot','Hundreds of people on the payroll at once. Terminator 3 was scheduled for 19 weeks.','The most expensive stretch. Overruns come out of the contingency, commonly 10%, and then the bond company can step in.'],
-['Post-production','Editing, visual effects, sound and music.','For effects-heavy films this can cost as much as the shoot, or more.'],
-['Delivery and release','The finished film goes to distributors, who market it.','Pre-sale buyers pay most of what they owe now, often 80%. Loans are repaid. Then everyone waits for the audience.']].map(([h,a,b])=>`<li><h3>${h}</h3><p>${a}</p><p><b>The money.</b> ${b}</p></li>`).join('');
-$('credits').innerHTML=[['UK, smaller independent films',53,'About 40% after tax. Full rate for budgets up to £15 million.',1],['California',35,'Raised from a 20% to 25% base in July 2025, with $750 million a year available.'],['UK, other films',34,'About 25.5% after tax.'],['Ireland',32,'Up to 40% for smaller Irish-qualifying films.'],['New York',30,'An extra 10% is possible for filming upstate.'],['Georgia',30,'20%, plus 10% for showing the state\'s logo. No annual cap.']].map(([n,v,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${v}%</em><div class="t"><span style="left:0;width:${v/60*100}%"></span></div><small>${t}</small></div>`).join('');
-$('steps2').innerHTML=[['Tickets sold worldwide',373.2,0,''],['Kept by cinemas and sales taxes',204.2,169,''],['Reaches the studio',169,0,''],['Spent marketing the cinema release',98,71,''],['Left from cinemas',71,0,'Less than half of the average $150.6 million budget.',1],['Home video income',134.3,0,'Before its own marketing and disc costs.'],['Television income',86.9,0,'']].map(([n,v,l,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${m(v)}</em><div class="t"><span style="left:${l/3.732}%;width:${v/3.732}%"></span></div>${t?`<small>${t}</small>`:''}</div>`).join('');
-$('src').innerHTML=[['Terminator 3 funding and star deal','Slate, 2005','https://slate.com/culture/2005/05/how-schwarzenegger-raked-in-the-bucks-on-terminator-3.html'],
-['Four itemized budgets. The Terminator 3 rights figure uses Slate\'s $14.5 million, which makes the lines add up','Wikipedia, Film budgeting','https://en.wikipedia.org/wiki/Film_budgeting'],
-['Terminator 3 overhead','Wikipedia','https://en.wikipedia.org/wiki/Terminator_3:_Rise_of_the_Machines'],
-['Sahara\'s budget','Los Angeles Times report in The Spokesman-Review, 2007','https://www.spokesman.com/stories/2007/apr/22/and-now-the-big-picture'],
-['Split of 107 budgets','Stephen Follows, 2019','https://stephenfollows.com/how-do-film-budgets-change-as-they-grow/'],
-['Average costs and income of 29 blockbusters','Stephen Follows, 2016','https://stephenfollows.com/how-movies-make-money-hollywood-blockbusters/'],
-['Usual share from each funding source','Vitrina, 2026','https://vitrina.ai/blog/how-film-financing-works-independent-filmmakers/'],
-['Bonds, contingency, investor returns','DFI Rentals','https://www.dfirentals.com/news/how-do-indie-films-get-financed-equity-gap-loans-tax-credits-completion-bonds'],
-['Basis for the calculator\'s release assumptions, and pre-sale payment terms','The Business of Entertainment','https://thebusinessofentertainment.substack.com/p/equity-the-last-position-in-line'],
-['Studio co-financing deals','Media Capital Technologies','https://medium.com/media-capital-technologies/slate-co-financing-mitigating-risk-and-generating-long-term-returns-3459f1aea060'],
-['Streamer cost-plus deals','CNBC, 2018','https://www.cnbc.com/2018/08/15/netflix-cost-plus-model-tv-shows-revenue-upside.html'],
-['UK credit rates','GOV.UK','https://www.gov.uk/guidance/claim-audio-visual-expenditure-credits-for-corporation-tax'],
-['California credit','Entertainment Partners','https://www.ep.com/blog/california-expands-film-tax-incentive-to-%24750m-in-2025-to-keep-productions-at-home-in-hollywood/'],
-['Georgia credit','Georgia.org','https://georgia.org/industries/film/incentives'],
-['New York, Ireland and how credits are sold','Entertainment Partners','https://www.ep.com/blog/indie-film-tax-credits-incentives-guide/'],
-['Harry Potter statement','SlashFilm','https://www.slashfilm.com/509987/insane-studio-accounting-warner-bros-claims-167-million-loss-over-harry-potter-and-the-order-of-the-phoenix/']].map(([a,b,u])=>`<li>${a}: <a href="${u}">${b}</a></li>`).join('');
+$('rcpt').innerHTML+=D.receipt.map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('');
+$('split').innerHTML=D.split.map(([n,a,b,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${a}% to ${b}%</em><div class="t"><span style="left:${a}%;width:${b-a}%"></span></div></div>`).join('');
+$('steps').innerHTML=D.stages.map(([h,a,b])=>`<li><h3>${h}</h3><p>${a}</p><p><b>The money.</b> ${b}</p></li>`).join('');
+$('credits').innerHTML=D.credits.map(([n,v,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${v}%</em><div class="t"><span style="left:0;width:${v/60*100}%"></span></div><small>${t}</small></div>`).join('');
+$('steps2').innerHTML=D.box_office.map(([n,v,l,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${m(v)}</em><div class="t"><span style="left:${l/3.732}%;width:${v/3.732}%"></span></div>${t?`<small>${t}</small>`:''}</div>`).join('');
+$('src').innerHTML=D.sources.map(([a,b,u])=>`<li>${a}: <a href="${u}">${b}</a></li>`).join('');
 show();
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,usd,sel}));
-hot?.ready?.(d=>{if(!d?.S)return;ids.forEach(i=>{if(Number.isFinite(d.S[i]))S[i]=d.S[i]});usd=!!d.usd;if(/^(i[0-4]|o[0-7])$/.test(d.sel))sel=d.sel;show();bud();say();draw()});
 }</script>
 </body></html>

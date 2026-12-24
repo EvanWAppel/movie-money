@@ -1,0 +1,8 @@
+// Cloudflare Worker that only serves static files: no script, just site/ (D-006).
+{
+  "name": "movie-money",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
