@@ -41,6 +41,7 @@ def test_calculator_ids_exist(page: Page, script: str) -> None:
     """Sliders and their outputs are looked up as $(i) and $('o-'+i) over the keys of S."""
     m = re.search(r"const S=\{([^}]*)\}", script)
     assert m, "calculator state S not found"
+    assert "$(i)" in script and "$('o-'+i)" in script, "slider lookups changed; update this test"
     keys = re.findall(r"(\w+):", m.group(1))
     have = {t.attrs["id"] for t in page.tags if t.attrs.get("id")}
     assert keys
