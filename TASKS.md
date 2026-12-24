@@ -10,9 +10,9 @@ All groups run **linear**. G2's tasks are separate test files, but every fix lan
 - [x] T-02 `tests/conftest.py` fixtures: page source, parsed HTML, inline script text
 
 ## G2 — Tests + fixes (TDD)
-- [ ] T-03 Structure tests
-- [ ] T-04 Asset-allowlist tests
-- [ ] T-05 No-artifact-leftovers test → remove `claude:search` meta and `window.claude` hook
+- [x] T-03 Structure tests
+- [x] T-04 Asset-allowlist tests
+- [x] T-05 No-artifact-leftovers test → remove `claude:search` meta and `window.claude` hook
 - [ ] T-06 Internal-consistency tests (T3 flow, four budgets, box-office waterfall)
 - [ ] T-07 Source-link check, `@pytest.mark.network`
 

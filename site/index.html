@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How movies get paid for</title>
-<meta name="claude:search" content="An interactive explainer on film finance: who pays for a movie, what the money buys, and who gets paid back first. Follow Terminator 3's budget through a flow diagram, compare four real budgets, and use sliders to fund and release an independent film. Red, white and butter-yellow cinema look. Also known as a movie budget breakdown or recoupment waterfall calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Public+Sans:wght@400;600;750&display=swap">
 <style>
 :root{color-scheme:light dark;
@@ -304,7 +303,5 @@ $('src').innerHTML=[['Terminator 3 funding and star deal','Slate, 2005','https:/
 ['New York, Ireland and how credits are sold','Entertainment Partners','https://www.ep.com/blog/indie-film-tax-credits-incentives-guide/'],
 ['Harry Potter statement','SlashFilm','https://www.slashfilm.com/509987/insane-studio-accounting-warner-bros-claims-167-million-loss-over-harry-potter-and-the-order-of-the-phoenix/']].map(([a,b,u])=>`<li>${a}: <a href="${u}">${b}</a></li>`).join('');
 show();
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,usd,sel}));
-hot?.ready?.(d=>{if(!d?.S)return;ids.forEach(i=>{if(Number.isFinite(d.S[i]))S[i]=d.S[i]});usd=!!d.usd;if(/^(i[0-4]|o[0-7])$/.test(d.sel))sel=d.sel;show();bud();say();draw()});
 }</script>
 </body></html>

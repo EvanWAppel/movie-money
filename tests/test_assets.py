@@ -1,0 +1,28 @@
+"""The page loads nothing beyond Google Fonts and calls no network APIs."""
+
+import re
+from urllib.parse import urlparse
+
+import pytest
+from conftest import Page
+
+ALLOWED_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
+# Attributes that make the browser fetch something. <a href> is a link, not a load.
+LOADERS = {"script": "src", "link": "href", "img": "src", "iframe": "src", "source": "src",
+           "video": "src", "audio": "src", "embed": "src", "object": "data"}
+
+
+def test_external_resources_allowlisted(page: Page) -> None:
+    urls = [u for t in page.tags if (a := LOADERS.get(t.name)) and (u := t.attrs.get(a))]
+    hosts = {h for u in urls if (h := urlparse(u).hostname)}
+    assert hosts <= ALLOWED_HOSTS, f"unexpected hosts: {sorted(hosts - ALLOWED_HOSTS)}"
+
+
+def test_no_external_script_tags(page: Page) -> None:
+    assert not [t for t in page.find("script") if "src" in t.attrs]
+
+
+@pytest.mark.parametrize("api", [r"\bfetch\(", r"XMLHttpRequest", r"\bimport\(", r"WebSocket",
+                                 r"sendBeacon", r"EventSource"])
+def test_no_network_calls(script: str, api: str) -> None:
+    assert not re.search(api, script)
