@@ -13,7 +13,8 @@ LOADERS = {"script": "src", "link": "href", "img": "src", "iframe": "src", "sour
 
 
 def test_external_resources_allowlisted(page: Page) -> None:
-    urls = [u for t in page.tags if (a := LOADERS.get(t.name)) and (u := t.attrs.get(a))]
+    # rel=canonical names the page's own address; the browser doesn't fetch it.
+    urls = [u for t in page.tags if (a := LOADERS.get(t.name)) and (u := t.attrs.get(a)) and t.attrs.get("rel") != "canonical"]
     hosts = {h for u in urls if (h := urlparse(u).hostname)}
     assert hosts <= ALLOWED_HOSTS, f"unexpected hosts: {sorted(hosts - ALLOWED_HOSTS)}"
 
