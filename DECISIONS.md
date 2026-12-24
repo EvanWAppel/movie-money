@@ -50,4 +50,6 @@ and the old SHA returns 422. `.wrangler/` and `node_modules/` are now in `.gitig
 **Chose** `workers_dev: false` and `preview_urls: false` in `wrangler.jsonc`, so
 `movie-money.evanappel.me` is the only address. **Rejected** leaving them to the dashboard
 switch: `wrangler deploy` re-enabled `workers.dev` on the first build, which curl confirmed.
-**Cost:** PR preview builds still run but get no shareable URL. Check changes locally instead.
+**Cost:** no PR previews. Check changes locally instead. Workers Builds preview builds are switched
+off in the dashboard too. `wrangler preview` needs a `previews` block in the config, and the first
+PR build failed without one (build 055efa56, 2026-12-24).
