@@ -1,3 +1,4 @@
 # BLOCKED — what I need from Evan
 
-Nothing blocked right now.
+- [ ] 🔴 **Connect `EvanWAppel/movie-money` to Cloudflare Pages** (T-09, after the repo exists: T-08). Cloudflare dashboard → Workers & Pages → Create → Pages → *Connect to Git* → authorize the Cloudflare GitHub app for `movie-money` only → project name `movie-money`, production branch `main`, framework preset **None**, build command **empty**, build output directory **`site`** → Save and Deploy. Safe: no secrets involved; the app gets read access to this one public repo.
+- [ ] 🔴 **Attach `movie-money.evanappel.me`** (T-10, after T-09). Pages project `movie-money` → Custom domains → *Set up a custom domain* → `movie-money.evanappel.me` → Activate. evanappel.me is a Cloudflare zone, so the CNAME is created for you. Tell me when it says Active and I'll verify with curl.

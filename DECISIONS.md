@@ -1,3 +1,30 @@
 # DECISIONS — the Ledger
 
 The durable *why*. One entry per decision with a **real trade-off** — what was chosen, what was rejected, and why. Append-only; newest at the bottom. The agent drafts the entry; the human confirms it.
+
+## D-001 — Host on Cloudflare Pages · 2026-12-23 · confirmed 2026-12-23
+**Chose** Cloudflare Pages. **Rejected** Vercel (mondaugen's precedent, with MCP tooling already
+connected) and GitHub Pages. **Why:** the evanappel.me DNS zone is already on Cloudflare, so
+the custom domain is one step and no third party sits in the path. **Cost:** this session has
+no Cloudflare tooling, so setup is manual dashboard work for Evan.
+
+## D-002 — Pages Git integration over wrangler direct upload · 2026-12-23 · confirmed 2026-12-23
+**Chose** Git integration: merges to `main` deploy, PRs get preview URLs. **Rejected** `wrangler
+pages deploy`. **Why:** no API token to mint, store, or leak, and deploys follow the PR flow.
+**Cost:** Cloudflare's GitHub app gets read access to the repo.
+
+## D-003 — Public repo · 2026-12-23 · confirmed 2026-12-23
+**Chose** public, as a portfolio piece. **Rejected** private (what project.toml said).
+**Mitigation:** standard branch protection on `main` as soon as the repo is created.
+
+## D-004 — Source-link check is opt-in · 2026-12-23 · confirmed 2026-12-23
+**Chose** `@pytest.mark.network`, run by hand. **Rejected** running it every time (flaky:
+Medium and newspaper mirrors block bots or rot) and dropping it. **Why:** the default suite
+stays offline and deterministic, and dead citations still get caught before launch.
+
+## D-005 — Page data in JSON script blocks · 2026-12-23 · confirmed 2026-12-23
+**Chose** moving the figures out of inline JS arrays into `<script type="application/json">`
+blocks that the page parses at load and pytest reads with stdlib `json`. **Rejected**
+regex-scraping the JS arrays. **Why:** the consistency tests read the same data the page
+renders, and a formatting change can't silently break them. **Cost:** a one-time refactor of
+the inline script; the rendered page must stay identical.
