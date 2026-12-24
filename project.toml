@@ -15,7 +15,7 @@ host = "self"               # Cloudflare Worker with static assets, built by Wor
                             # main (wrangler.jsonc, D-006); the spec has no "cloudflare" value (same as news)
 services = ["movie-money"]  # Worker `movie-money`
 domain = "movie-money.evanappel.me"
-origin_urls_closed = "unknown"  # workers_dev=false lands with the next deploy; curl-check, then set true
+origin_urls_closed = true   # movie-money.appelew.workers.dev 404s after workers_dev=false deployed (curl, 2026-12-24)
 
 [auth]
 scheme = "none"

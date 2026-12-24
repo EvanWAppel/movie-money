@@ -20,4 +20,4 @@ All groups run **linear**. G2's tasks are separate test files, but every fix lan
 - [x] T-08 Create public repo `EvanWAppel/movie-money`, push, apply branch protection *(recreated 2026-12-24, D-007)*
 - [x] T-09 Connect the repo to a Cloudflare Worker via Workers Builds *(Evan — BLOCKED.md)*
 - [x] T-10 Add the custom domain `movie-money.evanappel.me` to the Worker *(Evan — BLOCKED.md)*
-- [~] T-11 Verify with curl, update `project.toml` `[deploy]`, refresh the domain atlas
+- [x] T-11 Verify with curl, update `project.toml` `[deploy]`, refresh the domain atlas *(HTTP→HTTPS redirect waits on Evan: BLOCKED.md)*
