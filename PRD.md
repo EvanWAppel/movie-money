@@ -35,6 +35,14 @@ Live at **https://movie-money.evanappel.me** by end of the weekend (2026-12-27).
 
 Opt-in: **link check:** every cited source URL answers with < 400 (`-m network`).
 
+## Phase 2 (2026-12-24): sources + redesign
+
+- Replace the weak citations; rebuild the unsourced funding ranges around a sourced example (D-009).
+- New art direction, "Hollywood Accounting" (D-010): a ledger-and-cinema look, impressive to a
+  graphic designer. It keeps light and dark modes, phone layout, reduced motion and keyboard access.
+- Copy touched up in VOICE.md's Essayistic register; facts unchanged.
+- Share card and favicon. Visual checks via headless screenshots (D-011).
+
 ## Out of scope for launch
 
 Content or design revisions, analytics, a CSP/security-headers file, any backend.

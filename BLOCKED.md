@@ -1,4 +1,3 @@
 # BLOCKED — what I need from Evan
 
-- [ ] 🟡 **Medium source may be gone** (T-07). `uv run pytest -m network` gets `HTTP 410 Gone` for the "Studio co-financing deals" source, https://medium.com/media-capital-technologies/slate-co-financing-mitigating-risk-and-generating-long-term-returns-3459f1aea060, which is what Medium returns for deleted posts. Open it in your browser: if it's dead, tell me a replacement URL (an archive.org snapshot is fine) and I'll swap it in the `sources` array of the `#data` block in `site/index.html`; if it loads, tell me and I'll treat Medium's 410 like the Cloudflare skips.
-- [ ] 🟡 **Two sources can't be checked by script** (T-07). Both sit behind a Cloudflare bot challenge, so the link test skips them: https://vitrina.ai/blog/how-film-financing-works-independent-filmmakers/ and https://georgia.org/industries/film/incentives. Open each once in your browser and check this line off if they load.
+Nothing blocked right now.
