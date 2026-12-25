@@ -97,3 +97,23 @@ def test_budget_bar_scales_cover_largest_value(script: str, data: dict) -> None:
     cells = [(r[c], r[c] / totals[c] * 100) for r in lines for c in cols if r[c] is not None]
     assert max(v for v, _ in cells) <= usd_scale
     assert max(p for _, p in cells) <= share_scale
+
+
+def test_example_stack_is_thr_10m_film(data: dict) -> None:
+    """THR 2006: $4M equity, $3M pre-sales, $2M gap, $1M tax breaks on a $10M film."""
+    stack = {r[0]: r[1] for r in data["example_stack"]}
+    assert stack == {"Investors' equity": 4, "Pre-sales to distributors": 3, "Gap loan from a bank": 2, "Tax breaks": 1}
+
+
+def test_who_example_column_matches_stack(data: dict) -> None:
+    """Each funder's budget figure is its slice of the sourced $10M example, or blank."""
+    stack = {r[0]: r[1] for r in data["example_stack"]}
+    funder = {"Private investors": "Investors' equity", "Distributors": "Pre-sales to distributors",
+              "Banks": "Gap loan from a bank", "Governments": "Tax breaks"}
+    slices = {who: stack[part] for who, part in funder.items()}
+    for name, example, *_ in data["who"]:
+        if name in slices:
+            v = slices[name]
+            assert example == f"${v}M of $10M ({v * 10}%)", name
+        else:
+            assert example == "", name

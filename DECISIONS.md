@@ -53,3 +53,28 @@ switch: `wrangler deploy` re-enabled `workers.dev` on the first build, which cur
 **Cost:** no PR previews. Check changes locally instead. Workers Builds preview builds are switched
 off in the dashboard too. `wrangler preview` needs a `previews` block in the config, and the first
 PR build failed without one (build 055efa56, 2026-12-24).
+
+## D-009 — Funding chart rebuilt around one sourced example · 2026-12-24 · confirmed 2026-12-24
+**Chose** replacing the four "share of an independent budget" ranges (15–40%, 10–40%, 10–20%,
+20–60%) with *The Hollywood Reporter*'s worked $10M film (2006): 40% equity, 30% pre-sales, 20%
+gap loan, 10% tax breaks. The checks shown next to it are sourced too: banks rarely exceed 20%
+(THR), US incentives up to 15–25% (WIPO 2023), survey averages (Stephen Follows 2014).
+**Rejected** keeping the ranges labelled as rough, and dropping the bars. **Why:** every
+traceable version of the ranges led back to content-marketing blogs (Vitrina and similar).
+**Also:** the Medium (410) and georgia.org (Cloudflare-blocked) citations are replaced by
+*Variety* 2005 and Georgia's 2023 tax-incentive evaluation. The wording now matches them: half of
+each film Legendary co-financed, over five years; no annual cap "for film and TV".
+
+## D-010 — "Hollywood Accounting" art direction · 2026-12-24 · confirmed 2026-12-24
+**Chose** a new art direction: a studio ledger crossed with cinema. Ruled ledger paper, tabular
+mono figures, black and red ink (red for losses and money owed), rubber-stamp marks, ticket and
+receipt objects. **Rejected** refining the existing marquee look, cut-paper title design, and
+dark end-credits. **Why:** "Hollywood accounting" is the page's punchline, so the form carries
+the argument. Copy touched up in VOICE.md's Essayistic register, with facts unchanged.
+
+## D-011 — Headless screenshots for visual checks · 2026-12-24 · confirmed 2026-12-24
+**Chose** Playwright's own headless Chromium, run from the scratchpad, to render and inspect the
+redesign at desktop and phone widths in light and dark. **Rejected** designing blind and asking
+per check. **Why:** curl, logs and tests can't judge visual design. It never touches Evan's
+Chrome, which is what the no-browser rule protects. Scoped to visual checks; behaviour is still
+verified by tests and jsdom.
