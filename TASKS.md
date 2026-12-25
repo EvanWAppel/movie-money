@@ -25,7 +25,7 @@ All groups run **linear**. G2's tasks are separate test files, but every fix lan
 ## G4 — Sources + redesign (linear; every task edits `site/index.html`)
 - [x] T-12 Swap citations: Legendary → Variety 2005, Georgia → 2023 tax-incentive evaluation; fix wording (D-009)
 - [x] T-13 Rebuild the funding chart around THR's $10M example, with sourced checks (D-009)
-- [ ] T-14 Hollywood Accounting redesign: tokens, type, ledger hero, charts, stamps, receipt, ticket (D-010)
-- [ ] T-15 Copy pass in Essayistic register (facts unchanged)
-- [ ] T-16 Share card (Open Graph/Twitter + 1200×630 image), meta description, favicon
-- [ ] T-17 Headless screenshot check: desktop and phone, light and dark (D-011)
+- [x] T-14 Hollywood Accounting redesign: tokens, type, ledger hero, charts, stamps, receipt, ticket (D-010)
+- [x] T-15 Copy pass in Essayistic register (facts unchanged)
+- [x] T-16 Share card (Open Graph/Twitter + 1200×630 image), meta description, favicon
+- [x] T-17 Headless screenshot check: desktop and phone, light and dark (D-011)

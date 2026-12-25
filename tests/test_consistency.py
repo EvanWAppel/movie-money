@@ -40,7 +40,7 @@ def test_t3_presales_match_hero(html: str, data: dict) -> None:
     presales = [r for r in data["flow_in"] if r[0] in {"Sony", "Warner Bros.", "Toho-Towa"}]
     assert len(presales) == 3
     assert sum(map(money, presales)) == approx(149)
-    assert "Distributors committed $149 million" in html
+    assert "committed $149 million" in html
 
 
 def test_t3_budget_column_matches_flow(data: dict) -> None:
@@ -117,3 +117,11 @@ def test_who_example_column_matches_stack(data: dict) -> None:
             assert example == f"${v}M of $10M ({v * 10}%)", name
         else:
             assert example == "", name
+
+
+def test_hero_totals_row_matches_flow(html: str, data: dict) -> None:
+    """The ledger's double-ruled totals print both sums; the stamp says they balance."""
+    sources, uses = (sum(map(money, data[k])) for k in ("flow_in", "flow_out"))
+    assert sources == approx(uses) == approx(T3_TOTAL)
+    assert f"Total sources<b>${T3_TOTAL}M</b>" in html
+    assert f"Total uses<b>${T3_TOTAL}M</b>" in html

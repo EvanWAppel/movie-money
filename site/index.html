@@ -1,110 +1,190 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How movies get paid for</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Public+Sans:wght@400;600;750&display=swap">
+<meta name="description" content="An interactive explainer on film finance: who pays for a movie, what the money buys, and who gets paid back first. Follow Terminator 3's budget, compare four leaked budgets, and fund and release an independent film.">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121719" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://movie-money.evanappel.me/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://movie-money.evanappel.me/">
+<meta property="og:title" content="How movies get paid for"><meta property="og:description" content="Terminator 3's money flow, four leaked budgets, and a calculator that shows who gets paid back first.">
+<meta property="og:image" content="https://movie-money.evanappel.me/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ledger page titled How movies get paid for, with a red Balanced stamp.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
+/* Hollywood Accounting (D-010): a studio ledger crossed with a cinema. Red ink = money at risk. */
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#1a0b0d);--tint:light-dark(#ffeceb,#281215);--ink:light-dark(#23090d,#fbeeee);--soft:light-dark(#6d4a4e,#c9a5a8);
---line:light-dark(#efcfce,#4a262a);--bar:light-dark(#e59a9c,#8d4149);--hot:light-dark(#b5122b,#ff6675);--track:light-dark(#f8dedd,#38191d);
---red:light-dark(#b5122b,#7c0d1f);--butter:#ffd75e}
+--paper:light-dark(#f4efe3,#121719);--paper-2:light-dark(#ece5d4,#192023);--card:light-dark(#fbf8f1,#1e2629);
+--ink:light-dark(#1c1a16,#ece5d6);--soft:light-dark(#5a544b,#a7a094);--faint:light-dark(#8b8478,#6f7a76);
+--rule:light-dark(#cbd8d1,#26332f);--rule-2:light-dark(#93ab9f,#41574f);
+--green:light-dark(#2d5a4c,#86c0aa);--green-2:light-dark(#9fbcb0,#3f6659);--red:light-dark(#b3241c,#ff7468);--red-2:light-dark(#efc6bf,#5a2622);
+--hatch:repeating-linear-gradient(135deg,var(--green) 0 2px,transparent 2px 6px);
+--display:"Fraunces",Georgia,serif;--text:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--lh:28px;--gut:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
-h1,h2{font:400 clamp(38px,5.4vw,60px)/1 "League Gothic","Arial Narrow",Impact,sans-serif;margin-block:0 14px;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,50px)}
-h3{font-size:17px;font-weight:750;line-height:1.3;margin:0 0 4px}
-p{margin:0 0 14px;max-width:68ch}section>p,header>p{margin-inline:auto;max-width:1240px}section>p>span,header>p>span{display:block;max-width:68ch}
-small,.note{font-size:14px;color:var(--soft);line-height:1.5}
-a{color:inherit;text-underline-offset:3px}
-b{font-weight:750}
-.tint{background:var(--tint)}
-:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/var(--lh) var(--text);font-optical-sizing:auto;overflow-x:clip;
+background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),color-mix(in srgb,var(--rule) 55%,transparent) calc(var(--lh) - 1px) var(--lh))}
+@media(min-width:900px){body::before{content:"";position:fixed;inset-block:0;left:44px;width:5px;border-inline:1px solid color-mix(in srgb,var(--red) 45%,transparent);pointer-events:none;z-index:0}}
+section,header,footer{position:relative;padding:calc(var(--lh)*2.5) max(var(--gut),calc((100% - 1180px)/2))}
+h1,h2{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 50;letter-spacing:-.015em;text-wrap:balance;margin:0 0 calc(var(--lh)*.5)}
+h1{font-size:clamp(40px,6.2vw,84px);line-height:1;max-width:16ch}
+h2{font-size:clamp(32px,4.2vw,54px);line-height:1.05;max-width:22ch}
+h3{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+p{margin:0 0 var(--lh);max-width:62ch}
+small,.note{font-size:15px;line-height:24px;color:var(--soft)}
+a{color:inherit;text-decoration-color:var(--rule-2);text-underline-offset:3px}a:hover{text-decoration-color:var(--red)}
+b{font-weight:600}
+.tint{background-color:var(--paper-2)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* folio: every section is numbered like a page in the books */
+body{counter-reset:folio}
+section[data-folio]{counter-increment:folio}
+section[data-folio]::before{content:"Folio " counter(folio,decimal-leading-zero) "  ·  " attr(data-folio);display:block;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);
+padding-bottom:12px;margin-bottom:calc(var(--lh)*.75);border-bottom:1px solid var(--rule-2)}
+/* stamps */
+.stamp{display:inline-block;font:600 17px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:2.5px solid currentColor;border-radius:6px;padding:8px 12px 7px;
+transform:rotate(-6deg);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px currentColor;filter:url(#ink);white-space:nowrap}
 /* hero */
-header{background:var(--red);color:#fff;padding-bottom:28px}
-#flow{display:block;width:100%;height:clamp(500px,56vw,590px)}
-#flow text{fill:#fff;font:600 14px "Public Sans",sans-serif}
-#flow .amt{font-weight:400;fill:#ffdcd9}
-#flow .rib{fill:#ff9ea0;opacity:.5}
+.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+padding-bottom:12px;border-bottom:3px double var(--ink);margin-bottom:calc(var(--lh)*1.5)}
+.mast b{color:var(--red);font-weight:600}
+header .stand{font-size:21px;line-height:32px;max-width:60ch;color:var(--ink)}
+.ends i{font-style:normal}.ends{display:flex;justify-content:space-between;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:calc(var(--lh)*1.25) auto 10px}
+#flow{display:block;width:100%;height:clamp(500px,52vw,580px)}
+#flow text{fill:var(--ink);font:500 14px var(--text)}
+#flow .amt{font:500 13px var(--mono);fill:var(--soft)}
+#flow .rib{fill:var(--green);opacity:.2;transition:opacity .2s}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #flow .rib{opacity:.34}}:root[data-theme=dark] #flow .rib{opacity:.34}
+#flow .reel{fill:var(--ink)}#flow .hole{fill:var(--paper)}#flow .reel-t{fill:var(--paper);font-family:var(--display)!important}
 #flow g[tabindex]{cursor:pointer;outline:none}
-#flow g[tabindex]:hover .rib{opacity:.8}
-#flow g.on .rib{fill:var(--butter);opacity:1}
-#flow g:focus-visible .hit{stroke:#fff;stroke-width:2}
-.ends{display:flex;justify-content:space-between;font-weight:750;margin-bottom:6px}
-#say{background:#fff;color:#23090d;padding:14px 18px;min-height:84px;border-radius:4px;max-width:1240px}
-#say b{display:block}
-.awning{height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px)}
-/* who */
-.who{display:grid;gap:0}
-.who>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.3fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}
-.who p{margin:0}.who i{font-style:normal;font-size:14px;color:var(--soft);display:block}
-.range{height:14px;background:var(--track);position:relative;margin:6px 0 4px;border-radius:3px}
-.range span{position:absolute;inset-block:0;background:var(--hot);border-radius:3px}
-/* calc */
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-top:24px}
-label{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-bottom:10px}
-output{font-weight:750;font-variant-numeric:tabular-nums}
-input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer;font-size:16px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-button{font:600 15px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--hot);background:transparent;color:var(--hot);border-radius:4px;cursor:pointer}
-button[aria-pressed=true],button:hover{background:var(--hot);color:var(--bg)}
-.stack4{display:flex;gap:2px;height:44px;margin:8px 0}
-.stack4 span{background:var(--bar);transition:width .2s}
-.stack4 span:first-child{border-radius:4px 0 0 4px}.stack4 span:last-child{border-radius:0 4px 4px 0;background:var(--hot)}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px;font-size:14px}
-.keys b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-top:1px solid var(--line)}
-.row em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
-.row .t{grid-column:1/-1;height:12px;background:var(--track);border-radius:3px;margin-top:5px;overflow:hidden}
-.row .t span{display:block;height:100%;background:var(--bar);transition:width .2s}
-.row.inv .t span{background:var(--hot)}
-.row small{grid-column:1/-1}
-#verdict{font:400 clamp(26px,3vw,36px)/1.08 "League Gothic","Arial Narrow",sans-serif;margin:0 0 14px;min-height:2.2em}
-/* budgets */
-.mx{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:0 20px;margin-top:16px}
-.mx>*{padding:9px 0;border-top:1px solid var(--line)}
-.mx .h{border:0;font-weight:750;line-height:1.25;align-self:end}.mx .h small{display:block;font-weight:400}
-.mx .c{font-weight:600}.mx .v{font-size:14px;font-variant-numeric:tabular-nums}
-.mx .v span{display:block;height:14px;background:var(--bar);border-radius:0 3px 3px 0;min-width:1px;margin-bottom:3px}
-.mx .top span{background:var(--hot)}.mx .top{font-weight:750}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start;margin-top:24px}
-.receipt{background:#fff;color:#23090d;padding:26px 22px 34px;max-width:440px;width:100%;justify-self:center;font-size:15px;
-box-shadow:0 10px 28px #5a0a1630;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
-.receipt h3{font:400 30px/1 "League Gothic","Arial Narrow",sans-serif;text-align:center}
-.receipt p{text-align:center;font-size:14px;color:#6d4a4e}
-.receipt b{flex:none}.receipt div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px dashed #d9b9b8;font-variant-numeric:tabular-nums}
-/* bars */
-.hb{display:grid;gap:12px}
-.hb>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-.hb em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums}
-.hb .t{grid-column:1/-1;height:18px;position:relative;background:var(--track);border-radius:3px}
-.hb .t span{position:absolute;inset-block:0;background:var(--bar);border-radius:3px}
-.hb .k .t span{background:var(--hot)}.hb small{grid-column:1/-1}
-ol.steps{list-style:none;padding:0;margin-top:24px;margin-bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
-.steps li{border-top:8px solid var(--bar);padding-top:12px}.steps li:nth-child(3){border-color:var(--hot)}
-.steps p{font-size:15px;margin:0 0 10px}
-.big{font:400 clamp(54px,8vw,92px)/.95 "League Gothic","Arial Narrow",sans-serif;color:var(--hot);margin:0}
-footer{background:var(--red);color:#fff;font-size:15px}footer h2{font-size:32px}footer ul{padding-left:18px;columns:2;column-gap:48px;margin-block:0}footer li{margin-bottom:8px;break-inside:avoid}
-@media(max-width:820px){.calc,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)!important}
-.who>div{grid-template-columns:minmax(0,1fr)}
-.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}.mx .c{grid-column:1/-1;padding-bottom:0}.mx .v{border:0;padding-top:4px}.mx .h0{display:none}.mx .h{font-size:14px}
-footer ul{columns:1}}
-@media(max-width:480px){#flow text{font-size:13px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.mx .h{overflow-wrap:normal;font-size:13px}.mx .h small{font-size:13px}}
+#flow g[tabindex]:hover .rib{opacity:.42}
+#flow g.on .rib{fill:var(--red);opacity:.85}#flow g.on text{fill:var(--red)}
+#flow g:focus-visible .hit{stroke:var(--red);stroke-width:2;stroke-dasharray:4 3}
+.totals{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:10px 0;margin-top:8px;font:500 14px/1.3 var(--mono)}
+.totals span:last-child{text-align:right}.totals b{display:block;font-size:20px;font-weight:600}
+#say{background:var(--card);border:1px solid var(--rule-2);border-left:4px solid var(--red);padding:16px 20px;min-height:96px;margin-top:calc(var(--lh)*1)}
+#say b{display:block;font:600 14px/1.5 var(--mono);letter-spacing:.02em}
+/* ticket perforation between acts */
+.perf{height:28px;margin:0;background:radial-gradient(circle,var(--rule-2) 0 2.5px,transparent 3px) 0 50%/16px 16px repeat-x}
+/* funders */
+.who{display:grid;margin-top:var(--lh)}
+.who>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.6fr) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--rule-2)}
+.who>div:last-child{border-bottom:3px double var(--ink)}
+.who h3{font:500 24px/1.15 var(--display);letter-spacing:0;text-transform:none}
+.who p{margin:0;font-size:16px;line-height:24px}.who i{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:4px;font-style:normal}
+.who>div>div:last-child{text-align:right}.who>div>div:last-child b{font:600 16px/1.4 var(--mono)}.who .na{font:italic 400 16px/24px var(--text);color:var(--soft)}
+/* stacks: tax = tint, pre-sales = green, gap = hatch, equity = red (last in line) */
+.stack4{display:flex;gap:3px;height:40px;margin:12px 0}
+.stack4 span{transition:width .25s}
+#stack span:nth-child(1),#exstack span:nth-child(4),.keys.calc-k div:nth-child(1)::before,#exkeys div:nth-child(4)::before{background:var(--green-2)}
+#stack span:nth-child(2),#exstack span:nth-child(2),.keys.calc-k div:nth-child(2)::before,#exkeys div:nth-child(2)::before{background:var(--green)}
+#stack span:nth-child(3),#exstack span:nth-child(3),.keys.calc-k div:nth-child(3)::before,#exkeys div:nth-child(3)::before{background:var(--hatch);box-shadow:inset 0 0 0 1.5px var(--green)}
+#stack span:nth-child(4),#exstack span:nth-child(1),.keys.calc-k div:nth-child(4)::before,#exkeys div:nth-child(1)::before{background:var(--red)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin-bottom:var(--lh);font-size:14px;line-height:20px;color:var(--soft)}
+.keys div{position:relative;padding-left:20px}.keys div::before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px}
+.keys b{display:block;font:600 18px/1.4 var(--mono);color:var(--ink)}
+/* calculator: a deal memo and a statement of account */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-top:var(--lh)}
+.calc>div:first-child{background:var(--card);border:1px solid var(--rule-2);padding:24px 24px 8px;align-self:start;box-shadow:6px 6px 0 var(--rule)}
+.calc h3{color:var(--soft)}
+label{display:grid;grid-template-columns:1fr auto;font:500 15px/1.4 var(--text);margin-bottom:6px}
+output{font:600 15px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:40px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;accent-color:var(--red)}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--paper);border:2.5px solid var(--red);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 9px var(--red)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--red);border:2.5px solid var(--paper);box-shadow:0 0 0 2px var(--red)}
+input[type=range]:focus-visible{outline-offset:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 var(--lh)}
+button{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer;transition:background .15s,color .15s}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}button:hover{border-color:var(--red);color:var(--red)}button[aria-pressed=true]:hover{color:var(--paper);background:var(--red)}
+#verdict{font:italic 500 clamp(26px,2.8vw,36px)/1.15 var(--display);margin:0 0 var(--lh);min-height:2.3em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-top:1px solid var(--rule-2);font-size:16px}
+#fall .row:last-child{border-bottom:3px double var(--ink)}
+.row>span{display:flex;gap:8px}.row>span::after{content:"";flex:1;border-bottom:1px dotted var(--faint);margin-bottom:7px}
+.row em{font:600 16px/1.6 var(--mono);font-style:normal;font-variant-numeric:tabular-nums}
+.row .t{grid-column:1/-1;height:6px;background:var(--rule);margin-top:6px;overflow:hidden}
+.row .t span{display:block;height:100%;background:var(--green);transition:width .25s}
+.row.inv .t span{background:var(--red)}.row.inv em{color:var(--red)}
+.row small{grid-column:1/-1;font-family:var(--mono);font-size:12px;line-height:20px;letter-spacing:.02em}
+/* leaked budgets: the biggest cost is circled in red pen */
+.mx{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));gap:0 24px;margin-top:var(--lh)}
+.mx>*{padding:10px 0;border-top:1px solid var(--rule-2)}
+.mx .h{border:0;border-bottom:1px solid var(--ink);font:500 22px/1.1 var(--display);align-self:end;padding-bottom:10px}.mx .h small{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.06em;color:var(--soft)}
+.mx .h0{border-bottom-color:var(--ink)}
+.mx .c{font-size:16px}.mx .v{font:500 14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.mx .v span{display:block;height:8px;background:var(--green);min-width:1px;margin:6px 0 6px}
+.mx .top span{background:var(--red)}
+.mx .top{color:var(--red);font-weight:600}
+.mx .top{position:relative}
+.mx .top:not(:has(small))::before{content:"";position:absolute;left:-9px;bottom:2px;width:58px;height:30px;border:1.75px solid var(--red);border-radius:50%;transform:rotate(-7deg);opacity:.8;pointer-events:none}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:start;margin-top:var(--lh)}
+/* Sahara receipt: thermal paper */
+.receipt{background:#fffdf8;color:#24211c;font:400 14px/22px var(--mono);padding:28px 24px 40px;max-width:420px;width:100%;justify-self:center;transform:rotate(1.2deg);
+box-shadow:0 1px 0 #0000000d,0 14px 30px -8px #2b211433;
+mask:radial-gradient(circle at 8px 100%,#0000 6px,#000 6.5px) 0 0/16px 100% repeat-x;-webkit-mask:radial-gradient(circle at 8px 100%,#0000 6px,#000 6.5px) 0 0/16px 100% repeat-x}
+.receipt h3{font:600 20px/1.2 var(--mono);letter-spacing:.3em;text-align:center;margin-bottom:2px}
+.receipt p{text-align:center;font-size:12px;line-height:18px;color:#6b655b;margin:0 auto 14px;letter-spacing:.06em;text-transform:uppercase}
+.receipt div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px dashed #c9c2b4;font-variant-numeric:tabular-nums}
+.receipt b{flex:none;font-weight:600}
+.receipt .bar{display:block;height:44px;margin:22px auto 0;width:72%;border:0;padding:0;background:repeating-linear-gradient(90deg,#24211c 0 2px,#0000 2px 4px,#24211c 4px 5px,#0000 5px 8px,#24211c 8px 11px,#0000 11px 13px)}
+/* range bars */
+.hb{display:grid;gap:14px}
+.hb>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:16px;line-height:24px}
+.hb em{font:600 15px/24px var(--mono);font-style:normal;font-variant-numeric:tabular-nums}
+.hb .t{grid-column:1/-1;height:12px;position:relative;background:var(--rule)}
+.hb .t span{position:absolute;inset-block:0;background:var(--green)}
+.hb .k .t span{background:var(--red)}.hb .k em{color:var(--red)}.hb small{grid-column:1/-1}
+/* five stages */
+ol.steps{list-style:none;padding:0;margin:var(--lh) auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:stage;position:relative}
+.steps li{counter-increment:stage;padding:0 20px 0 0;border-top:3px solid var(--ink);padding-top:16px;position:relative}
+.steps li::before{content:counter(stage,upper-roman);position:absolute;top:-17px;left:0;background:var(--paper);padding-right:10px;font:600 13px/30px var(--mono);color:var(--red);letter-spacing:.1em}
+.steps h3{font:500 22px/1.2 var(--display);letter-spacing:0;text-transform:none;margin-top:6px}
+.steps p{font-size:15px;line-height:24px;margin:0 0 12px}
+.steps p b{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+.risk{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:18px;padding-top:10px;
+background:linear-gradient(90deg,var(--red),var(--green)) 0 0/100% 3px no-repeat}
+/* box office */
+.big{font:500 clamp(64px,9vw,120px)/.9 var(--display);color:var(--red);margin:0 0 8px;letter-spacing:-.03em}
+blockquote.epi{margin:0 0 var(--lh);font:italic 400 22px/32px var(--display)}
+blockquote.epi p{margin:0}blockquote.epi footer{all:unset;display:block;font:500 12px/2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.loss{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+/* sources: the ledger's back cover */
+body>footer{background:var(--green);color:light-dark(#f4efe3,#121719);font-size:15px;line-height:24px}
+body>footer h2{font-size:clamp(28px,3vw,40px)}
+body>footer ul{list-style:none;padding:0;columns:2;column-gap:56px;margin-block:0;counter-reset:src}
+body>footer li{counter-increment:src;margin-bottom:10px;break-inside:avoid;padding-left:36px;position:relative}
+body>footer li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;font:500 12px/24px var(--mono);opacity:.85}
+body>footer .note{color:inherit;opacity:.8;margin-top:var(--lh)}
+body>footer a{text-decoration-color:currentColor}
+@media(max-width:900px){.calc,.two{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:minmax(0,1fr)!important;gap:28px}.steps li{padding-right:0}
+.who>div{grid-template-columns:minmax(0,1fr)}.who>div>div:last-child{text-align:left}
+.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}.mx .c{grid-column:1/-1;padding-bottom:0;font-weight:600}.mx .v{border:0;padding-top:4px}.mx .h0{display:none}.mx .h{font-size:16px}
+.mx .top:not(:has(small))::before{display:none}
+body>footer ul{columns:1}.receipt{transform:none}}
+@media(max-width:560px){:root{--lh:26px}body{font-size:17px}header .stand{font-size:19px;line-height:28px}
+#flow text{font-size:12.5px}.ends i,.mast span:nth-child(2){display:none}.mx .v small{font-size:11px;white-space:nowrap}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.mx .h{overflow-wrap:normal;font-size:14px}.mx .h small{font-size:11px}
+.totals{grid-template-columns:1fr 1fr}.totals .stamp{grid-row:2;grid-column:1/-1;justify-self:center}.stamp{font-size:13px}}
+@media(max-width:400px){.mx .h{font-size:12.5px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.mx .h small{font-size:10px;letter-spacing:0}.mx .v small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.75 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 
 <header>
+<div class="mast"><span><b>Folio 00</b> · Production ledger</span><span>How movies get paid for</span><span>Terminator 3 · 2003</span></div>
 <h1>Most of Terminator 3's money was lined up before anyone bought a ticket</h1>
-<p><span>Distributors committed $149 million in advance for the right to show it, territory by territory. German investors looking for a tax break added $11 million. Tap any stream to see what it was.</span></p>
-<div class="ends"><span>Where the money came from</span><span style="text-align:right">What it bought</span></div>
+<p class="stand"><span>Long before anyone bought a ticket, distributors had committed $149 million for the right to show it, territory by territory, and German investors looking for a tax break had added $11 million more. A blockbuster is sold before it is made. Tap any stream to see what it was.</span></p>
+<div class="ends"><span>Sources<i> · where the money came from</i></span><span style="text-align:right">Uses<i> · what it bought</i></span></div>
 <svg id="flow" role="group" aria-label="Flow diagram of Terminator 3's funding sources and spending"></svg>
+<div class="totals"><span>Total sources<b>$187.3M</b></span><span class="stamp">Balanced</span><span>Total uses<b>$187.3M</b></span></div>
 <div id="say" aria-live="polite"></div>
 </header>
-<div class="awning"></div>
+<div class="perf" aria-hidden="true"></div>
 
-<section>
+<section data-folio="Sources of funds">
 <h2>Six kinds of people pay for movies</h2>
 <p><span>A big studio can write the whole check. An independent producer has to assemble one from several of these. The Hollywood Reporter once worked through a hypothetical $10 million film: $4 million of equity, $3 million of pre-sales, a $2 million gap loan and $1 million of tax breaks.</span></p>
 <div class="stack4" id="exstack" aria-hidden="true"></div>
@@ -113,7 +193,7 @@ footer ul{columns:1}}
 <div class="who" id="who"></div>
 </section>
 
-<section class="tint">
+<section class="tint" data-folio="Recoupment">
 <h2>Fund a film, release it, see who gets paid</h2>
 <p><span>This is an independent film. Buyers abroad have paid in advance, so its investors depend on the home release. They stand at the back of the line.</span></p>
 <div class="calc">
@@ -132,7 +212,7 @@ footer ul{columns:1}}
 <p id="verdict" aria-live="polite"></p>
 <h3>Who put in the budget</h3>
 <div class="stack4" id="stack" aria-hidden="true"></div>
-<div class="keys" id="keys"></div>
+<div class="keys calc-k" id="keys"></div>
 <h3>Who gets paid from the release, in order</h3>
 <div id="fall"></div>
 </div>
@@ -140,7 +220,7 @@ footer ul{columns:1}}
 <p class="note" style="margin-top:20px"><span>A simplified model. Assumptions: cinemas keep half of ticket sales. Streaming, TV and rentals add 50% on top of the distributor's share. The distributor takes a 25% fee. The gap loan costs 12% in total. Investors are owed 120% before profits split 50/50 with the producers. It leaves out residuals, sales-agent fees and interest on the other loans, all of which make things worse for investors.</span></p>
 </section>
 
-<section>
+<section data-folio="Leaked budgets">
 <h2>Stars took half of Unbreakable. Effects took a third of Spider-Man 2.</h2>
 <p><span>Studios rarely publish budgets, but a few have leaked. The biggest cost in each is in the strongest color. “The shoot” covers crew wages, sets, locations, cameras, costumes, transport and food.</span></p>
 <div class="btns" id="mode"><button aria-pressed="true" id="m-share">Share of budget</button><button aria-pressed="false" id="m-usd">Dollars</button></div>
@@ -148,7 +228,7 @@ footer ul{columns:1}}
 <p class="note" style="margin-top:14px"><span>Unbreakable's $2.3 million of music is inside its shoot total. Only the Terminator 3 budget lists overhead and other costs separately, so the four are not perfectly like for like. Dollars are from the time of each film.</span></p>
 </section>
 
-<section class="tint">
+<section class="tint" data-folio="Line items">
 <div class="two" style="margin-top:0">
 <div>
 <h2>Most of it goes on people and logistics</h2>
@@ -162,13 +242,14 @@ footer ul{columns:1}}
 </div>
 </section>
 
-<section>
+<section data-folio="Schedule of risk">
 <h2>The money gets riskier the earlier it goes in</h2>
 <p><span>A film is made in five stages. Banks and buyers mostly wait until they can see the thing is going to exist.</span></p>
 <ol class="steps" id="steps"></ol>
+<div class="risk" aria-hidden="true"><span>Riskiest money</span><span>Safest money</span></div>
 </section>
 
-<section class="tint">
+<section class="tint" data-folio="Public money">
 <h2>Governments pay to have films shot at home</h2>
 <div class="two">
 <div class="hb" id="credits"></div>
@@ -180,8 +261,9 @@ footer ul{columns:1}}
 </div>
 </section>
 
-<section>
+<section data-folio="Statement of income">
 <h2>Ticket sales alone don't pay for a blockbuster</h2>
+<blockquote class="epi"><p>“Nobody knows anything.”</p><footer>William Goldman, Adventures in the Screen Trade, 1983</footer></blockquote>
 <div class="two">
 <div>
 <p>Averages for 29 Hollywood films that cost over $100 million, from leaked and studio figures analyzed in 2016.</p>
@@ -191,17 +273,17 @@ footer ul{columns:1}}
 <div>
 <p class="big">14 of 29</p>
 <p>made a profit. Taken together the 29 films cost $11.52 billion to make and sell and earned $11.95 billion, a margin of 3.7%.</p>
-<h3 style="margin-top:28px">When a hit “loses” money</h3>
+<div class="loss" style="margin-top:28px"><h3 style="margin:0">When a hit “loses” money</h3><span class="stamp">$167M in the red</span></div>
 <p>Harry Potter and the Order of the Phoenix took more than $938 million in cinemas. A leaked Warner Bros. statement showed it $167 million in the red. Studios charge each film fees for distribution and overhead, partly paid to themselves. Anyone promised a share of net profit can wait forever, which is why stars with leverage ask for a share of the gross.</p>
 </div>
 </div>
 </section>
 
-<div class="awning"></div>
+<div class="perf" aria-hidden="true"></div>
 <footer>
 <h2>Sources</h2>
 <ul id="src"></ul>
-<p class="note" style="color:#ffdcd9;margin-top:18px">Film budgets are often leaked or reported second-hand, so treat figures as close rather than exact. Terminator 3's sources add up to $160 million and its budget was $187.3 million; reports do not say how the last $27.3 million was covered. Checked December 2026.</p>
+<p class="note">Film budgets are often leaked or reported second-hand, so treat figures as close rather than exact. Terminator 3's sources add up to $160 million and its budget was $187.3 million; reports do not say how the last $27.3 million was covered. Checked December 2026.</p>
 </footer>
 
 <script type="application/json" id="data">{
@@ -323,15 +405,15 @@ const draw=()=>{
 <path class="rib" d="M${x0},${y0}C${c},${y0} ${c},${yy} ${x1},${yy}V${yy+mh}C${c},${yy+mh} ${c},${y0+h} ${x0},${y0+h}Z"/>
 <text x="${L?0:W}" y="${y+slot/2-2}" text-anchor="${L?'start':'end'}">${n}<tspan class="amt" x="${L?0:W}" dy="16">${m(v)}</tspan></text></g>`;y+=slot;yy+=mh})};
  side(IN,'i');side(OUT,'o');
- const x=cx-fw/2,hs=fw<50?5:9;s+=`<rect x="${x}" y="${my-14}" width="${fw}" height="${mid+28}" rx="3" fill="#23090d"/>`;
- for(let y=my-8;y<my+mid+6;y+=hs*2)s+=`<rect x="${x+4}" y="${y}" width="${hs}" height="${hs}" rx="1.5" fill="#fff"/><rect x="${x+fw-4-hs}" y="${y}" width="${hs}" height="${hs}" rx="1.5" fill="#fff"/>`;
- s+=`<text transform="translate(${cx+ (fw<50?7:11)},${H/2}) rotate(-90)" text-anchor="middle" style="font:400 ${fw<50?20:32}px 'League Gothic','Arial Narrow',sans-serif">Terminator 3 cost $187.3 million</text>`;
+ const x=cx-fw/2,hs=fw<50?5:9;s+=`<rect x="${x}" y="${my-14}" width="${fw}" height="${mid+28}" rx="3" class="reel"/>`;
+ for(let y=my-8;y<my+mid+6;y+=hs*2)s+=`<rect x="${x+4}" y="${y}" width="${hs}" height="${hs}" rx="1.5" class="hole"/><rect x="${x+fw-4-hs}" y="${y}" width="${hs}" height="${hs}" rx="1.5" class="hole"/>`;
+ s+=`<text transform="translate(${cx+ (fw<50?7:11)},${H/2}) rotate(-90)" text-anchor="middle" class="reel-t" style="font:italic 500 ${fw<50?13:19}px 'Fraunces',Georgia,serif">Terminator 3 cost $187.3 million</text>`;
  flow.innerHTML=s};
 const pick=e=>{const g=e.target.closest('[data-k]');if(!g)return;sel=g.dataset.k;flow.querySelectorAll('[data-k]').forEach(n=>n.classList.toggle('on',n==g));say()};
 flow.addEventListener('click',pick);flow.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}});
 say();const ro=new ResizeObserver(draw);ro.observe(flow);
 /* who */
-$('who').innerHTML=D.who.map(([n,x,g,w])=>`<div><div><h3>${n}</h3></div><p><i>What they put in</i>${g}</p><p><i>What they want</i>${w}</p><div><i>In the $10M example</i><b>${x||'Usually funds the film outright'}</b></div></div>`).join('');
+$('who').innerHTML=D.who.map(([n,x,g,w])=>`<div><div><h3>${n}</h3></div><p><i>What they put in</i>${g}</p><p><i>What they want</i>${w}</p><div><i>In the $10M example</i>${x?`<b>${x}</b>`:'<span class="na">Usually funds the film outright</span>'}</div></div>`).join('');
 $('exstack').innerHTML=D.example_stack.map(([,v])=>`<span style="width:${v*10}%"></span>`).join('');
 $('exkeys').innerHTML=D.example_stack.map(([n,v])=>`<div><b>${m(v,0)}</b>${n}, ${v*10}%</div>`).join('');
 /* calculator */
@@ -362,10 +444,10 @@ PR.forEach(([,x],i)=>$('p'+i).addEventListener('click',()=>{S.box=Math.min(200,M
 const F=D.budget_films;
 const B=D.budget_lines;
 let usd=false;const tot=[1,2,3,4].map(k=>B.reduce((a,r)=>a+(r[k]||0),0)),mx=[1,2,3,4].map(k=>Math.max(...B.map(r=>r[k]||0)));
-const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
+const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n.replace("Unbreakable","Un\u00adbreakable").replace("Terminator","Termi\u00adnator")}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
  $('m-share').setAttribute('aria-pressed',!usd);$('m-usd').setAttribute('aria-pressed',usd)};
 $('m-share').onclick=()=>{usd=false;bud()};$('m-usd').onclick=()=>{usd=true;bud()};bud();
-$('rcpt').innerHTML+=D.receipt.map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('');
+$('rcpt').innerHTML+=D.receipt.map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('')+'<span class="bar" aria-hidden="true"></span>';
 $('split').innerHTML=D.split.map(([n,a,b,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${a}% to ${b}%</em><div class="t"><span style="left:${a}%;width:${b-a}%"></span></div></div>`).join('');
 $('steps').innerHTML=D.stages.map(([h,a,b])=>`<li><h3>${h}</h3><p>${a}</p><p><b>The money.</b> ${b}</p></li>`).join('');
 $('credits').innerHTML=D.credits.map(([n,v,t,k])=>`<div class="${k?'k':''}"><span>${n}</span><em>${v}%</em><div class="t"><span style="left:0;width:${v/60*100}%"></span></div><small>${t}</small></div>`).join('');
