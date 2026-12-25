@@ -74,7 +74,7 @@ header .stand{font-size:21px;line-height:32px;max-width:60ch;color:var(--ink)}
 .who>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.6fr) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--rule-2)}
 .who>div:last-child{border-bottom:3px double var(--ink)}
 .who h3{font:500 24px/1.15 var(--display);letter-spacing:0;text-transform:none}
-.who p{margin:0;font-size:16px;line-height:24px}.who i{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:4px;font-style:normal}
+.who p{margin:0;font-size:16px;line-height:24px}.who i{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:4px;font-style:normal}
 .who>div>div:last-child{text-align:right}.who>div>div:last-child b{font:600 16px/1.4 var(--mono)}.who .na{font:italic 400 16px/24px var(--text);color:var(--soft)}
 /* stacks: tax = tint, pre-sales = green, gap = hatch, equity = red (last in line) */
 .stack4{display:flex;gap:3px;height:40px;margin:12px 0}
@@ -119,7 +119,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--paper)}button:hover{
 .mx .v span{display:block;height:8px;background:var(--green);min-width:1px;margin:6px 0 6px}
 .mx .top span{background:var(--red)}
 .mx .top{color:var(--red);font-weight:600}
-.mx .top::after{content:"";position:absolute}
 .mx .top{position:relative}
 .mx .top:not(:has(small))::before{content:"";position:absolute;left:-9px;bottom:2px;width:58px;height:30px;border:1.75px solid var(--red);border-radius:50%;transform:rotate(-7deg);opacity:.8;pointer-events:none}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:start;margin-top:var(--lh)}
@@ -158,7 +157,7 @@ body>footer{background:var(--green);color:light-dark(#f4efe3,#121719);font-size:
 body>footer h2{font-size:clamp(28px,3vw,40px)}
 body>footer ul{list-style:none;padding:0;columns:2;column-gap:56px;margin-block:0;counter-reset:src}
 body>footer li{counter-increment:src;margin-bottom:10px;break-inside:avoid;padding-left:36px;position:relative}
-body>footer li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;font:500 12px/24px var(--mono);opacity:.7}
+body>footer li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;font:500 12px/24px var(--mono);opacity:.85}
 body>footer .note{color:inherit;opacity:.8;margin-top:var(--lh)}
 body>footer a{text-decoration-color:currentColor}
 @media(max-width:900px){.calc,.two{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:minmax(0,1fr)!important;gap:28px}.steps li{padding-right:0}
@@ -169,6 +168,7 @@ body>footer ul{columns:1}.receipt{transform:none}}
 @media(max-width:560px){:root{--lh:26px}body{font-size:17px}header .stand{font-size:19px;line-height:28px}
 #flow text{font-size:12.5px}.ends i,.mast span:nth-child(2){display:none}.mx .v small{font-size:11px;white-space:nowrap}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.mx .h{overflow-wrap:normal;font-size:14px}.mx .h small{font-size:11px}
 .totals{grid-template-columns:1fr 1fr}.totals .stamp{grid-row:2;grid-column:1/-1;justify-self:center}.stamp{font-size:13px}}
+@media(max-width:400px){.mx .h{font-size:12.5px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.mx .h small{font-size:10px;letter-spacing:0}.mx .v small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.75 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -176,7 +176,7 @@ body>footer ul{columns:1}.receipt{transform:none}}
 <header>
 <div class="mast"><span><b>Folio 00</b> · Production ledger</span><span>How movies get paid for</span><span>Terminator 3 · 2003</span></div>
 <h1>Most of Terminator 3's money was lined up before anyone bought a ticket</h1>
-<p class="stand"><span>Before a single frame was shot, distributors had committed $149 million for the right to show it, territory by territory, and German investors looking for a tax break had added $11 million more. A blockbuster is sold before it is made. Tap any stream to see what it was.</span></p>
+<p class="stand"><span>Long before anyone bought a ticket, distributors had committed $149 million for the right to show it, territory by territory, and German investors looking for a tax break had added $11 million more. A blockbuster is sold before it is made. Tap any stream to see what it was.</span></p>
 <div class="ends"><span>Sources<i> · where the money came from</i></span><span style="text-align:right">Uses<i> · what it bought</i></span></div>
 <svg id="flow" role="group" aria-label="Flow diagram of Terminator 3's funding sources and spending"></svg>
 <div class="totals"><span>Total sources<b>$187.3M</b></span><span class="stamp">Balanced</span><span>Total uses<b>$187.3M</b></span></div>
@@ -444,7 +444,7 @@ PR.forEach(([,x],i)=>$('p'+i).addEventListener('click',()=>{S.box=Math.min(200,M
 const F=D.budget_films;
 const B=D.budget_lines;
 let usd=false;const tot=[1,2,3,4].map(k=>B.reduce((a,r)=>a+(r[k]||0),0)),mx=[1,2,3,4].map(k=>Math.max(...B.map(r=>r[k]||0)));
-const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
+const bud=()=>{$('mx').innerHTML='<div class="h h0"></div>'+F.map(([n,s])=>`<div class="h">${n.replace("Unbreakable","Un\u00adbreakable").replace("Terminator","Termi\u00adnator")}<small>${s}</small></div>`).join('')+B.map(r=>`<div class="c">${r[0]}</div>`+[1,2,3,4].map(k=>{const v=r[k];if(v==null)return'<div class="v"><small>Not listed</small></div>';const p=v/tot[k-1]*100;return`<div class="v ${v==mx[k-1]?'top':''}"><span style="width:${usd?v/67*100:p/57*100}%"></span>${usd?m(v):Math.round(p)+'%'}</div>`}).join('')).join('');
  $('m-share').setAttribute('aria-pressed',!usd);$('m-usd').setAttribute('aria-pressed',usd)};
 $('m-share').onclick=()=>{usd=false;bud()};$('m-usd').onclick=()=>{usd=true;bud()};bud();
 $('rcpt').innerHTML+=D.receipt.map(([a,b])=>`<div><span>${a}</span><b>$${b}</b></div>`).join('')+'<span class="bar" aria-hidden="true"></span>';
