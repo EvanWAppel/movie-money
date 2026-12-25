@@ -35,3 +35,13 @@ def test_legendary_wording_matches_variety(data: dict) -> None:
 def test_georgia_cap_is_qualified(data: dict) -> None:
     (ga,) = [c for c in data["credits"] if c[0] == "Georgia"]
     assert "No annual cap for film and TV" in ga[2]
+
+
+def test_thr_example_called_hypothetical(html: str) -> None:
+    """THR's $10M film is illustrative ("if a movie costs $10 million"), not a real production."""
+    assert "a hypothetical $10 million film" in html
+
+
+def test_georgia_report_credits_its_author(data: dict) -> None:
+    (row,) = [r for r in data["sources"] if "open.ga.gov" in r[2]]
+    assert row[1].startswith("Georgia State University")

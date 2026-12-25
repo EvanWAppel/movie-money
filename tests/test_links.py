@@ -35,8 +35,11 @@ def test_source_resolves(url: str | None) -> None:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            log.info("%s -> %s %s", url, r.status, r.url)
+            body = r.read(2048)
+            log.info("%s -> %s %s (%d bytes)", url, r.status, r.url, len(body))
             assert r.status < 400
+            if r.status == 202 or not body:
+                pytest.skip(f"{url} -> {r.status} with {len(body)} bytes; likely a bot interstitial, check by hand")
     except urllib.error.HTTPError as e:
         # A Cloudflare bot challenge says nothing about whether the page exists.
         if e.code == 403 and (e.headers.get("server") or "").lower() == "cloudflare":

@@ -102,13 +102,15 @@ def test_budget_bar_scales_cover_largest_value(script: str, data: dict) -> None:
 def test_example_stack_is_thr_10m_film(data: dict) -> None:
     """THR 2006: $4M equity, $3M pre-sales, $2M gap, $1M tax breaks on a $10M film."""
     stack = {r[0]: r[1] for r in data["example_stack"]}
-    assert sum(stack.values()) == approx(10)
-    assert sorted(stack.values(), reverse=True) == [4, 3, 2, 1]
+    assert stack == {"Investors' equity": 4, "Pre-sales to distributors": 3, "Gap loan from a bank": 2, "Tax breaks": 1}
 
 
 def test_who_example_column_matches_stack(data: dict) -> None:
     """Each funder's budget figure is its slice of the sourced $10M example, or blank."""
-    slices = {"Private investors": 4, "Distributors": 3, "Banks": 2, "Governments": 1}
+    stack = {r[0]: r[1] for r in data["example_stack"]}
+    funder = {"Private investors": "Investors' equity", "Distributors": "Pre-sales to distributors",
+              "Banks": "Gap loan from a bank", "Governments": "Tax breaks"}
+    slices = {who: stack[part] for who, part in funder.items()}
     for name, example, *_ in data["who"]:
         if name in slices:
             v = slices[name]
